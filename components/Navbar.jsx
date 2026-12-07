@@ -28,6 +28,7 @@ export default function Navbar() {
       dropdownItems: [
         { label: "V Remind", href: "/vremind/" },
         { label: "V Books", href: "/books/" },
+        { label: "V Sync", href: "/vsync/" },
       ],
     },
     { label: "Portfolio", href: "/portfolio" },
