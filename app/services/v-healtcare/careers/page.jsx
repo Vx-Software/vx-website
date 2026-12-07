@@ -9,40 +9,32 @@ import Link from "next/link"
 export default function CareersPage() {
   const jobs = [
     {
-      title: "Medical Coding Specialist",
-      requirements: "Certified",
+      title: "Junior Medical Coder - HCC",
+      requirements: "Experience: 0-1 Year",
       location: "Hyderabad",
       type: "Full-time",
+      url: "https://vsync.vxsoftwaresolutions.com/careers/jobs/6b1680ce21e4f87fe8a323d0",
     },
     {
-      title: "RCM Account Manager",
-      requirements: "Non-certified",
+      title: "Senior Medical Coder - HCC",
+      requirements: "Experience: 1-3 Years",
       location: "Hyderabad",
       type: "Full-time",
+      url: "https://vsync.vxsoftwaresolutions.com/careers/jobs/6b1680efb43701c2b4f08ae4",
     },
     {
-      title: "Client Onboarding Executive",
-      requirements: "Non-certified",
+      title: "Group Lead - Medical Coding",
+      requirements: "Experience: 3-5 Years",
       location: "Hyderabad",
       type: "Full-time",
+      url: "https://vsync.vxsoftwaresolutions.com/careers/jobs/6b168105b43701c2b4f08ccc",
     },
     {
-      title: "QA Analyst – Medical Billing",
-      requirements: "Non-certified",
+      title: "Team Lead - Medical Coding",
+      requirements: "Experience: 3-5 Years",
       location: "Hyderabad",
       type: "Full-time",
-    },
-    {
-      title: "Frontend Developer",
-      requirements: "Non-certified",
-      location: "Hyderabad",
-      type: "Full-time",
-    },
-    {
-      title: "Product Manager – RCM Tools",
-      requirements: "Non-certified",
-      location: "Hyderabad",
-      type: "Full-time",
+      url: "https://vsync.vxsoftwaresolutions.com/careers/jobs/6b16811940c6018e56110909",
     },
   ]
 
@@ -182,10 +174,10 @@ export default function CareersPage() {
                     </div>
                   </CardContent>
                   <CardFooter>
-                    <Link href="/services/v-healtcare/contact" className="w-full bg-gradient-to-r from-brand-cyan to-brand-blue hover:from-brand-cyan/90 hover:to-brand-blue/90">
+                    <a href={job.url} target="_blank" rel="noopener noreferrer" className="w-full bg-gradient-to-r from-brand-cyan to-brand-blue hover:from-brand-cyan/90 hover:to-brand-blue/90">
                       Apply Now
                       <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
+                    </a>
                   </CardFooter>
                 </Card>
               </motion.div>
