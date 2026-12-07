@@ -22,6 +22,13 @@ export default function Portfolio() {
           bgColor: "#B08D4A33",
           textColor: "#DCC189",
         },
+        {
+          title: "Workforce (HR)",
+          link: "/vsync/",
+          subtitle: "V Sync",
+          bgColor: "#1565EC33",
+          textColor: "#39AEFC",
+        },
       ],
     },
     {
