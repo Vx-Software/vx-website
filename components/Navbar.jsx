@@ -25,7 +25,10 @@ export default function Navbar() {
       label: "Products",
       href: "#", // Changed from "/products" to "#" to prevent direct navigation
       hasDropdown: true,
-      dropdownItems: [{ label: "V Remind", href: "/products" }],
+      dropdownItems: [
+        { label: "V Remind", href: "/products" },
+        { label: "V Books", href: "/books/" },
+      ],
     },
     { label: "Portfolio", href: "/portfolio" },
     { label: "About Us", href: "/about-us" },
