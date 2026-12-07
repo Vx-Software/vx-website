@@ -26,7 +26,12 @@ jobs:
         run: npm run build
 
       - name: Use redesigned home page
-        run: cp ./site/index.html ./out/index.html
+        run: |
+          cp ./site/index.html ./out/index.html
+          for d in portfolio industries about-us blog contactus privacy-policy terms-and-conditions; do
+            mkdir -p ./out/$d
+            cp ./site/index.html ./out/$d/index.html
+          done
 
       - name: Add CNAME file
         run: echo "www.vxsoftwaresolutions.com" > ./out/CNAME
