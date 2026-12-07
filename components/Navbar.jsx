@@ -16,7 +16,7 @@ export default function Navbar() {
       href: "/#services",
       hasDropdown: true,
       dropdownItems: [
-        { label: "V Healthcare", href: "/services/v-healtcare" },
+        { label: "V Healthcare", href: "/vhealthcare/" },
         { label: "V Services", href: "/vservices/" },
       ],
     },
