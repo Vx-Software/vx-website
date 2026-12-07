@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VRemind School Platform</title>
+<meta name="description" content="VRemind by VX Software Solutions. One platform, one login, complete school management.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal, elegant, quiet
+   IDEA one school day, drawn with one line, from sunrise to the last message home
+   PICTURE line-drawn school with a violet sun rising behind it; the line later redraws itself hour by hour
+   COLOUR white, aubergine ink, the VRemind violet, one night section. TYPE Bodoni Moda + Jost
+   LAYOUT title over a full-width horizon; sticky drawing beside the hours; night tree; violet close */
+:root{color-scheme:light;--ink:#190b33;--soft:#5d5273;--v:#6d2fdb;--mist:#ece5fb;--line:#d9d1e8;--night:#150828;--e:cubic-bezier(.19,1,.22,1);--d:"Bodoni Moda","Bodoni 72",Didot,"Playfair Display",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,.big{font-family:var(--d);font-weight:400;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,64px)}h3{font-size:21px;font-weight:500;line-height:1.3}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--v);outline-offset:4px}
+.wrap{width:min(1240px,100% - max(10vw,40px));margin-inline:auto}
+.soft{color:var(--soft)}.lead{font-size:clamp(17px,1.4vw,20px);max-width:36em}
+.btn{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:0 28px;background:var(--v);color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;transition:color .5s var(--e)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .6s var(--e);z-index:-1}
+.btn:hover::before{transform:none}
+.lnk{position:relative;display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.lnk::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:currentColor;transform-origin:right;transition:transform .6s var(--e)}
+.lnk:hover::after{animation:redraw .9s var(--e)}
+@keyframes redraw{0%{transform:scaleX(1);transform-origin:right}49%{transform:scaleX(0);transform-origin:right}50%{transform:scaleX(0);transform-origin:left}100%{transform:scaleX(1);transform-origin:left}}
+/* words rise out of their own baseline */
+.js .w{display:inline-block;overflow:clip;overflow-clip-margin:0;padding:.12em .04em .16em;margin:-.12em -.04em -.16em;vertical-align:bottom}
+.js .w>i{display:inline-block;font-style:normal;transform:translateY(118%);transition:transform 1.3s var(--e);transition-delay:calc(var(--n)*55ms)}
+.js .in .w>i{transform:none}
+.js .up{opacity:0;transform:translateY(26px);transition:opacity 1.1s var(--e),transform 1.3s var(--e);transition-delay:var(--dl,0s)}
+.js .up.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .up,.js .w>i{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script></head><body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .5s,transform .7s var(--e)}
+.nav.st{background:#fffffff2}.nav.hid{transform:translateY(-100%)}
+.nav .wrap{display:flex;align-items:center;gap:34px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:500;font-size:21px;text-decoration:none;margin-right:auto;letter-spacing:-.01em}
+.logo svg{width:36px;height:36px}
+.nav .t{text-decoration:none;font-size:16px;padding:10px 0;transition:color .3s}.nav .t:hover{color:var(--v)}
+.hero{position:relative;height:100svh;min-height:640px;max-height:1080px;overflow:clip}
+.hero .wrap{position:relative;z-index:2;padding-top:clamp(96px,13.5svh,150px);display:grid;gap:22px}
+.hero .lead{max-width:25em}
+h1{font-size:clamp(38px,min(5.9vw,11svh),92px)}
+.cta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px}
+.scene{position:absolute;inset:auto 0 0;width:100%;height:56%}
+.scene .dr{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2.2s cubic-bezier(.6,0,.2,1) forwards;animation-delay:var(--t)}
+@keyframes dr{to{stroke-dashoffset:0}}
+.sun{animation:rise 3.6s .3s var(--e) both}@keyframes rise{from{transform:translateY(330px)}}
+.bus{animation:drive 24s 2s linear infinite backwards}@keyframes drive{from{transform:translateX(-200px)}to{transform:translateX(1960px)}}
+.wh{animation:spin 1.6s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes spin{to{transform:rotate(360deg)}}
+.fl{animation:fi 1s 3s both}@keyframes fi{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.scene .dr{stroke-dashoffset:0}.bus{transform:translateX(210px)}}
+.nav{z-index:40}.nav.st,.sub .nav,.mo .nav{background:#fff}.mo .nav{transform:none!important}
+.mb{display:none;width:44px;height:44px;position:relative}.mb i{position:absolute;left:8px;right:8px;top:17px;height:1.5px;background:var(--ink);transition:transform .6s var(--e)}.mb i+i{top:26px}.mo .mb i{transform:translateY(4.5px) rotate(45deg)}.mo .mb i+i{transform:translateY(-4.5px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:30;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:80px max(5vw,20px) 30px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .8s var(--e),visibility .8s}.mo .menu{clip-path:inset(0);visibility:visible}.menu a{font:400 clamp(30px,8vw,44px)/1.35 var(--d);text-decoration:none}
+.veil{position:fixed;inset:0;z-index:60;background:var(--v);transform:translateY(100%);pointer-events:none}.veil.a{transition:transform .5s cubic-bezier(.7,0,.2,1);transform:none}.veil.b{transition:transform .8s var(--e);transform:translateY(-100%)}
+.view[hidden]{display:none}
+.phd{padding:clamp(120px,17vh,190px) 0 clamp(36px,5vw,70px)}.phd .lead{margin-top:24px}.phd h1{font-size:clamp(38px,5.2vw,80px)}
+@media(max-width:1060px){.nav .t{display:none}.mb{display:block}}
+@media(max-width:900px){.scene{height:46%}}
+@media(max-width:600px){.nav .wrap{gap:18px;height:64px}.nav .btn{padding:0 18px;min-height:44px}.hero{min-height:680px}.hero .wrap{padding-top:96px;gap:18px}.scene{height:40%}}
+</style>
+<header class="nav"><div class="wrap"><a class="logo" href="#top" aria-label="VRemind home"><svg viewBox="0 0 526 526" aria-hidden="true"><rect x="10" y="10" width="506" height="506" rx="104" fill="#6d2fdb"/><g fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path d="M145 126Q263 112 380 126Q418 135 418 175V270Q418 310 380 322Q330 328 280 331Q272 332 265 340L204 401V327Q170 325 148 322Q109 312 109 270V175Q109 135 145 126Z"/><path d="M178 246L230 284Q238 290 246 282L335 189"/></g></svg>VRemind</a>
+<a class="t" href="#features">Features</a><a class="t" href="#class-tree">Class Tree</a><a class="t" href="#bus-tracking">Bus tracking</a><a class="t" href="#benefits">Benefits</a><a class="t" href="#clients">Clients</a><a class="t" href="https://vremind.vxsoftwaresolutions.com">Log in</a><a class="btn" href="#contact">Book a demo</a><button class="mb" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div></header>
+<nav class="menu" aria-label="Site"><a href="#top">Home</a><a href="#features">Features</a><a href="#class-tree">Class Tree</a><a href="#bus-tracking">Bus tracking</a><a href="#benefits">Benefits</a><a href="#clients">Clients</a><a href="https://vremind.vxsoftwaresolutions.com">Log in</a></nav><div class="veil" aria-hidden="true"></div>
+
+<main id="top"><div class="view" id="v-home"><section class="hero">
+<div class="wrap"><h1 class="sp">One platform. One login.<br>Complete school management.</h1>
+<div class="up" style="--dl:.7s"><p class="lead soft">VRemind connects the founder, the principal, every teacher, parent, student and bus driver in one app.</p><div class="cta"><a class="btn" href="#contact">Book a demo</a><a class="lnk" href="#day">Follow a school day</a></div></div></div>
+<svg class="scene" id="scene" viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Line drawing of a school at sunrise with a school bus passing"></svg>
+</section>
+
+<style>
+.day{padding-top:clamp(80px,11vw,160px)}
+.day .hd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 64px;align-items:end}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:5vw}
+.stick{position:sticky;top:0;height:100vh;height:100svh;order:2}
+.stick canvas{position:absolute;inset:0;width:100%;height:100%}
+.step{min-height:86vh;display:flex;flex-direction:column;justify-content:center;transition:opacity .7s}
+.js .step{opacity:.3}.js .step.on{opacity:1}
+.step .big{font-size:clamp(52px,6.4vw,96px);margin-bottom:14px;font-variant-numeric:lining-nums}
+.step h3{margin-bottom:8px;font-size:24px}.step p{max-width:27em}
+@media(max-width:800px){.day .hd,.dg{grid-template-columns:minmax(0,1fr)}.dg{gap:0}.stick{order:0;height:50svh;top:0;background:#fff;z-index:2;margin-inline:-5vw}.step{min-height:54svh;justify-content:flex-start;padding-top:24px}.step .big{margin-bottom:6px}}
+</style>
+<section class="day" id="day"><div class="wrap"><div class="hd"><h2 class="sp">A whole school day, drawn in one line</h2><p class="lead soft up">Every hour used to have its own register, its own spreadsheet and its own phone call. Here it has one app.</p></div>
+<div class="dg"><div class="stick"><canvas id="thread" role="img" aria-label="A single line that redraws itself as a clock, register, book, receipt, bus and message"></canvas></div>
+<div>
+<div class="step on"><p class="big">8:45</p><h3>Teachers punch in</h3><p class="soft">One tap on arrival, checked by GPS. Late arrivals give a reason, an admin approves it, and those same hours become the month’s payroll and payslips.</p></div>
+<div class="step"><p class="big">9:15</p><h3>Attendance, period by period</h3><p class="soft">Select all, untick who is missing, save. The register for a full class takes less time than reading out the names.</p></div>
+<div class="step"><p class="big">11:00</p><h3>Lessons keep to the syllabus</h3><p class="soft">Timetables, subjects and the Syllabus Manager sit together, so a teacher always knows what comes next and a principal sees how far each class has come.</p></div>
+<div class="step"><p class="big">1:30</p><h3>Fees settle themselves</h3><p class="soft">Collection, dues, waivers and every transaction in one ledger. When an entry goes wrong, Fee Reset puts it right.</p></div>
+<div class="step"><p class="big">4:15</p><h3>The bus is on the map</h3><p class="soft">The driver’s phone is the tracker, with no hardware to fit. Teachers and transport managers follow each bus live.</p><p><a class="lnk" href="#bus-tracking">See the new bus model</a></p></div>
+<div class="step"><p class="big">6:00</p><h3>Home already knows</h3><p class="soft">Marks, announcements and reminders reach every parent. The day closes with a tick.</p></div>
+</div></div></div></section>
+
+<style>
+.tree{background:var(--night);color:#f4effd;padding-block:clamp(80px,10vw,150px) clamp(48px,6vw,90px);position:relative;overflow:clip}
+.tree .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:40px;align-items:stretch}
+.tree .tx{display:flex;flex-direction:column;gap:22px;padding-bottom:20px}.tree .soft{color:#c3b6da}
+.seg{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:auto}
+.seg button{min-height:44px;color:#c3b6da;position:relative;transition:color .4s}
+.seg button::after{content:"";position:absolute;inset:auto 0 6px;height:1px;background:#b795ff;transform:scaleX(0);transform-origin:left;transition:transform .7s var(--e)}
+.seg button[aria-pressed=true]{color:#fff}.seg button[aria-pressed=true]::after{transform:none}
+.pick{min-height:92px;border-top:1px solid #45325f;padding-top:16px}.pick b{font:400 30px/1.2 var(--d);display:block}
+.canopy{position:relative;height:clamp(440px,52vw,680px)}.canopy svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.canopy .br{fill:none;stroke:#8a68c9;stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s var(--e);transition-delay:var(--t)}
+.canopy.in .br{stroke-dashoffset:0}
+.lf{transition:transform 1.7s var(--e);transition-delay:var(--t);cursor:pointer}
+.lf .s{transform:scale(0);transition:transform 1s cubic-bezier(.34,1.4,.64,1);transition-delay:var(--u)}.canopy.in .lf .s{transform:none}
+.lf circle{fill:#2b1649;stroke:#9c7be0;transition:fill .5s,stroke .5s}.lf.top circle{fill:#8b52f2;stroke:#cdb5ff}.lf.sel circle{fill:#fff;stroke:#fff}
+.lf text,.canopy text{fill:#f4effd;font-size:13px;text-anchor:middle;pointer-events:none}.lf.sel text{fill:#190b33}
+@media(prefers-reduced-motion:reduce){.canopy .br{stroke-dashoffset:0}.lf .s{transform:none}}
+@media(max-width:900px){.tree .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="tree" id="tree"><div class="wrap g"><div class="tx"><h2 class="sp">A class that grows like a tree</h2><p class="lead soft up">Class Tree is India’s first academic performance tree, made only by VRemind. The principal is the root, the class teacher is the trunk, and each student finds a place in the branches by exam rank.</p><p class="soft up">Change the exam and watch the class rearrange.</p><p><a class="lnk" href="#class-tree">Everything about Class Tree</a></p>
+<div class="seg" role="group" aria-label="Exam"><button aria-pressed="true">Unit test</button><button aria-pressed="false">Quarterly</button><button aria-pressed="false">Half-yearly</button></div><div class="pick" aria-live="polite"><b class="pn"></b><span class="soft pr"></span></div></div>
+<div class="canopy"></div></div></section>
+
+<style>
+.people{padding-block:clamp(80px,11vw,160px)}
+.pg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:6vw;align-items:center;margin-top:clamp(32px,5vw,72px)}
+.role{border-bottom:1px solid var(--line)}
+.role button{display:block;width:100%;text-align:left;font:400 clamp(28px,3.4vw,46px)/1.15 var(--d);letter-spacing:-.015em;padding:15px 0;color:#7d7391;transition:color .5s,padding .8s var(--e)}
+.role button:hover{color:var(--ink)}.role.on button{color:var(--v);padding-left:18px}
+.role div{display:grid;grid-template-rows:0fr;transition:grid-template-rows .9s var(--e)}.role.on div{grid-template-rows:1fr}
+.role p{overflow:hidden;visibility:hidden;transition:visibility .5s;max-width:34em;padding-left:18px}.role.on p{visibility:visible}.role p::after{content:"";display:block;height:20px}
+.phone{width:min(330px,100%);margin-inline:auto;aspect-ratio:330/660;background:var(--ink);border-radius:50px;padding:10px;position:relative;box-shadow:inset 0 0 0 1.5px #4b3a6b}
+.scr{position:relative;height:100%;background:#f7f5fb;border-radius:41px;overflow:hidden;font-size:14px;line-height:1.35}
+.sb{display:flex;justify-content:space-between;padding:13px 26px 0;font-weight:500;font-size:13px}
+.app{padding:18px 18px 0;display:grid;gap:11px}.app h4{margin:6px 0 4px;font-size:21px;font-weight:500;line-height:1.2}
+.app h4 small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.c{background:#fff;border-radius:14px;padding:13px 15px;animation:card .9s var(--e) both;animation-delay:calc(var(--i)*90ms)}@keyframes card{from{opacity:0;transform:translateY(30px)}}
+.c.v{background:var(--v);color:#fff}.c .r{display:flex;justify-content:space-between;gap:10px;padding:5px 0}.c .r b{font-weight:500;white-space:nowrap}.c .n{font-size:27px;font-weight:500;line-height:1.2}
+.mt{height:5px;border-radius:3px;background:var(--mist);overflow:hidden;margin-bottom:5px}.mt i{display:block;height:100%;background:var(--v);animation:mt 1.5s .4s var(--e) both;transform-origin:left}@keyframes mt{from{transform:scaleX(0)}}
+.pb{text-align:center;background:var(--v);color:#fff;border-radius:10px;padding:10px;margin-top:8px}.pb.l{background:var(--mist);color:#4b1ba8}
+.gate{position:absolute;inset:0;background:var(--v);color:#fff;display:grid;place-content:center;justify-items:center;gap:22px;clip-path:circle(0 at 50% 46%);pointer-events:none;transition:clip-path .8s cubic-bezier(.7,0,.2,1)}.gate.open{clip-path:circle(120% at 50% 46%)}
+.gate svg{width:104px}.gate path{stroke-dasharray:1;stroke-dashoffset:1}.gate.open path{animation:dr 1s .25s var(--e) forwards}.gate span{min-height:22px;font-size:15px}
+.cap{font-size:14px;text-align:center;margin-top:14px;color:var(--soft)}
+.route{stroke-dasharray:1;animation:dr0 2s .3s var(--e) both}@keyframes dr0{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:800px){.pg{grid-template-columns:minmax(0,1fr);gap:44px}}
+</style>
+<section class="people" id="people"><div class="wrap"><h2 class="sp">The same login, and it knows who you are</h2><div class="pg"><div id="roles"></div><div><div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>VRemind</span></div><div class="app" id="app"></div><div class="gate" id="gate"><svg viewBox="90 100 346 320" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M145 126Q263 112 380 126Q418 135 418 175V270Q418 310 380 322Q330 328 280 331Q272 332 265 340L204 401V327Q170 325 148 322Q109 312 109 270V175Q109 135 145 126Z"/><path pathLength="1" d="M178 246L230 284Q238 290 246 282L335 189"/></svg><span id="who"></span></div></div></div><p class="cap">Screens shown with sample data</p></div></div></div></section>
+
+<style>
+.mods{background:var(--mist);padding-block:clamp(72px,9vw,130px)}
+.ml{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:48px;margin-top:clamp(32px,4vw,60px)}
+.ml>div{position:relative;padding:26px 0 34px}.ml>div::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--ink);transform-origin:left;transition:transform 1.6s var(--e);transition-delay:var(--dl,0s)}
+.js .ml>div.up{transform:none}.js .ml>div.up:not(.in)::before{transform:scaleX(0)}
+.ml h3{transition:transform .6s var(--e),color .4s;margin-bottom:6px}.ml>div:hover h3{transform:translateX(8px);color:var(--v)}
+@media(max-width:900px){.ml{grid-template-columns:repeat(2,minmax(0,1fr))}.ml>div:last-child{grid-column:1/-1}}@media(max-width:600px){.ml{grid-template-columns:minmax(0,1fr)}.ml>div{padding:18px 0 22px}}
+</style>
+<section class="mods"><div class="wrap"><h2 class="sp">Nothing left to buy separately</h2><div class="ml">
+<div class="up"><h3>Academics</h3><p class="soft">Classes, subjects, timetables, syllabus, exams, marks and Class Tree.</p></div>
+<div class="up" style="--dl:.1s"><h3>Administration</h3><p class="soft">Student and staff records, academic years, activity board and complaints.</p></div>
+<div class="up" style="--dl:.2s"><h3>Attendance and HR</h3><p class="soft">Class attendance, GPS punch-in, shifts, approvals, salary and payslips.</p></div>
+<div class="up"><h3>Fees</h3><p class="soft">Fee master, collection, due payments, waivers, transactions and Fee Reset.</p></div>
+<div class="up" style="--dl:.1s"><h3>Transport</h3><p class="soft">Drivers, buses and live tracking from a mobile phone.</p></div>
+<div class="up" style="--dl:.2s"><h3>Communication</h3><p class="soft">Announcements, email and SMS between school and home.</p></div>
+<div class="up"><h3>Analytics</h3><p class="soft">Reports, multi-school comparison and branch leaderboards.</p></div>
+<div class="up" style="--dl:.1s"><h3>Support</h3><p class="soft">Raise a ticket in the app and reach the product team directly.</p></div>
+<div class="up" style="--dl:.2s"><h3>Mobile apps</h3><p class="soft">For teachers, parents, drivers and transport managers.</p></div></div><a class="btn" href="#features">See every feature</a></div></section>
+
+<style>
+.year{height:290vh;position:relative}
+.ys{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding-top:clamp(84px,12svh,120px)}
+.yh{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px 64px;align-items:end}
+.yb{position:relative;flex:1;margin-top:16px}.yb canvas{position:absolute;inset:0;width:100%;height:100%}
+.vision{padding-block:clamp(70px,10vw,150px)}.vision .big{font-size:clamp(30px,4.2vw,60px);line-height:1.18;max-width:21em}
+.js .vision .big span{opacity:.18;transition:opacity .6s}.js .vision .big span.on{opacity:1}
+.vision .lead{margin-top:34px}
+@media(max-width:800px){.yh{grid-template-columns:minmax(0,1fr)}.year{height:240vh}}
+@media(prefers-reduced-motion:reduce){.year{height:auto}.ys{position:relative}}
+</style>
+<section class="year" id="year"><div class="ys"><div class="wrap yh"><h2 class="sp">Ten schools and 10,000 people in our first year</h2><p class="lead soft up">VRemind launched in 2025. This is what 10,000 people look like: one dot each, students, teachers, parents and drivers.</p></div><div class="yb"><canvas id="dots" role="img" aria-label="Ten thousand dots gather into ten groups, then into the VRemind mark"></canvas></div></div></section>
+<section class="vision"><div class="wrap"><p class="big" id="vis">The right information, at the right time, for every founder, principal, teacher, parent and student.</p><p class="lead soft up">Next: AI-powered insights, deeper tracking of academic performance, and more of the school’s routine work done automatically.</p></div></section>
+
+
+<style>
+.ben{padding-block:clamp(80px,10vw,150px)}
+.br2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px 48px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+.old{color:var(--soft);font-size:19px}.old span{background:linear-gradient(var(--v),var(--v)) 0 58%/100% 1.5px no-repeat}
+.js .old span{background-size:0 1.5px;transition:background-size 1.4s var(--e) .35s}.js .in .old span{background-size:100% 1.5px}
+.new{font:400 clamp(24px,2.7vw,38px)/1.18 var(--d);letter-spacing:-.01em;text-wrap:balance}
+.js .br2 .new{clip-path:inset(-10% 100% -20% 0);transition:clip-path 1.5s var(--e) .75s}.js .br2.in .new{clip-path:inset(-10% 0 -20% 0)}
+.js .br2.up{transform:none}
+.cli{background:var(--mist);padding-block:clamp(80px,9vw,130px)}
+.cl2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);margin-top:clamp(36px,5vw,70px)}
+.cl2 svg{width:100%;height:190px;display:block;overflow:visible}.cl2 h3{font:400 clamp(34px,4vw,56px)/1.1 var(--d);margin-top:22px}.cl2 .who{font-weight:500;margin:4px 0 12px}
+.cl2 blockquote{margin:0;font:400 24px/1.4 var(--d)}
+.ink path{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}.ink.f path{fill:#fff}
+.js .ink path{stroke-dashoffset:1;transition:stroke-dashoffset 2s cubic-bezier(.6,0,.2,1);transition-delay:var(--t,0s)}.js .in .ink path,.js .ink.in path{stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){.js .ink path{stroke-dashoffset:0}.js .br2 .new{clip-path:none}.js .old span{background-size:100% 1.5px}}
+@media(max-width:700px){.br2{grid-template-columns:minmax(0,1fr);padding:18px 0}.cl2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ben" id="benefits"><div class="wrap"><h2 class="sp" style="margin-bottom:34px">What your school can cross out</h2>
+<div class="br2 up"><p class="old"><span>Different software for every department</span></p><p class="new">One platform and one login for everyone</p></div>
+<div class="br2 up"><p class="old"><span>Attendance on paper registers</span></p><p class="new">Every period saved in a few taps</p></div>
+<div class="br2 up"><p class="old"><span>Payroll worked out by hand</span></p><p class="new">Payslips made from real punch-in hours</p></div>
+<div class="br2 up"><p class="old"><span>Fee questions at the office counter</span></p><p class="new">Dues and payments on the parent’s phone</p></div>
+<div class="br2 up"><p class="old"><span>Phone calls asking where the bus is</span></p><p class="new">The bus, live on the map</p></div>
+<div class="br2 up"><p class="old"><span>Rank lists on the notice board</span></p><p class="new">A Class Tree that grows with every exam</p></div>
+<div class="br2 up"><p class="old"><span>Waiting for a report from each branch</span></p><p class="new">Every school compared on one leaderboard</p></div>
+</div></section>
+<section class="cli" id="clients"><div class="wrap"><h2 class="sp">From one campus to many</h2><div class="cl2" id="cl2"></div></div></section>
+</div>
+
+<style>
+.fx{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.25fr);gap:20px 5vw;padding:clamp(30px,4vw,56px) 0;border-top:1px solid var(--line);align-items:start}
+.fx svg{width:130px;height:130px}.fx h2{font-size:clamp(30px,3.2vw,46px)}.fx .soft{margin-top:10px}
+.fx li{list-style:none;padding:9px 0;border-bottom:1px solid var(--line)}.fx ul{border-top:0}
+@media(max-width:900px){.fx{grid-template-columns:96px minmax(0,1fr)}.fx svg{width:88px;height:88px}.fx ul{grid-column:1/-1}}
+.two{display:grid;grid-template-columns:1fr 1fr}.two a{padding:clamp(40px,6vw,90px) max(5vw,20px);text-decoration:none;min-height:320px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;background:var(--mist)}.two a:first-child{background:var(--night);color:#fff}
+.two span{font:400 clamp(30px,3.8vw,54px)/1.08 var(--d);transition:transform .9s var(--e)}.two a:hover span{transform:translateX(14px)}.two b{font-weight:400;text-decoration:underline;text-underline-offset:6px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.two a{min-height:220px}}
+</style>
+<div class="view" id="v-features" hidden><div class="wrap phd"><h1 class="sp">Everything a school does, in one place</h1><p class="lead soft up">Nine parts that share the same records. A mark, a fee or an absence is entered once and shows up wherever it is needed.</p></div>
+<div class="wrap" id="fx"></div>
+<div class="two"><a href="#class-tree"><span>Class Tree: a whole class, growing by rank</span><b>Open the Class Tree page</b></a><a href="#bus-tracking"><span>Bus tracking with nothing but a phone</span><b>Open the bus tracking page</b></a></div></div>
+
+<style>
+.nt{background:var(--night);color:#f4effd}.nt .soft{color:#c3b6da}.nt .phd{padding-bottom:0}
+.nt .tree{padding-block:24px 70px}.nt .tree .g{grid-template-columns:minmax(0,1fr) minmax(0,2.6fr)}.nt .tree .tx{padding-top:40px}
+@media(max-width:900px){.nt .tree .g{grid-template-columns:minmax(0,1fr)}.nt .tree .tx{padding-top:0}}
+.sec{padding-block:clamp(64px,8vw,120px)}
+.grow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin-top:clamp(36px,4vw,64px)}.grow svg{width:100%;height:170px;margin-bottom:18px}.grow p{margin-top:6px}
+.bump{position:relative;height:600px;margin-top:36px}.bump svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bump path{fill:none;stroke:#59427f;stroke-width:1.2;transition:stroke .4s;pointer-events:none}.bump .hit{stroke:transparent;stroke-width:13;pointer-events:stroke;cursor:pointer}.bump .on{stroke:#b795ff;stroke-width:3}.bump text{fill:#a796c4;font-size:13px}.bump .on-t{fill:#fff;font-size:15px}
+.ls{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);margin-top:40px}.ls svg{width:100%;height:260px;margin-bottom:20px}
+.sees{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin-top:40px}.sees h3{border-top:1px solid var(--ink);padding-top:18px;margin-bottom:6px}
+@media(max-width:900px){.grow,.sees{grid-template-columns:1fr 1fr;gap:34px 26px}}@media(max-width:600px){.ls{grid-template-columns:minmax(0,1fr)}.grow,.sees{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="view" id="v-class-tree" hidden><div class="nt"><div class="wrap phd"><h1 class="sp">Class Tree. India’s first academic performance tree.</h1><p class="lead soft up">A rank list tells you who came first. Class Tree shows the whole class at once: where every student stands, who is climbing, and who needs a hand.</p></div>
+<section class="tree"><div class="wrap g"><div class="tx"><p class="soft">Choose an exam, then touch any student.</p><div class="seg" role="group" aria-label="Exam"><button aria-pressed="true">Unit test</button><button aria-pressed="false">Quarterly</button><button aria-pressed="false">Half-yearly</button></div><div class="pick" aria-live="polite"><b class="pn"></b><span class="soft pr"></span></div></div><div class="canopy"></div></div></section></div>
+<section class="sec"><div class="wrap"><h2 class="sp">It grows by itself</h2><div class="grow" id="grow"></div></div></section>
+<section class="sec nt"><div class="wrap"><h2 class="sp">One year, one line for each student</h2><p class="lead soft up" style="margin-top:18px">As exams go by, every place in the tree becomes a path. Touch a line to follow one student through the year.</p><div class="bump" id="bump"></div></div></section>
+<section class="sec" style="background:var(--mist)"><div class="wrap"><h2 class="sp">Why a tree, and not a list</h2><div class="ls"><div class="up"><svg id="lsA" aria-hidden="true"></svg><h3>A rank list</h3><p class="soft">A column of names. It shows an order, hides the teacher, and is forgotten by the next exam.</p></div><div class="up"><svg id="lsB" aria-hidden="true"></svg><h3>Class Tree</h3><p class="soft">Principal, class teacher and students in one living picture. Everyone belongs to the same tree, and everyone can rise.</p></div></div></div></section>
+<section class="sec"><div class="wrap"><h2 class="sp">What each person sees in it</h2><div class="sees"><div class="up"><h3>Principal</h3><p class="soft">Any class and section, with its teacher, its subjects and its full order of merit.</p></div><div class="up"><h3>Class teacher</h3><p class="soft">Their own class at a glance, with every student’s rank beside their name.</p></div><div class="up"><h3>Student</h3><p class="soft">A place of their own, and a clear view of the next branch up.</p></div><div class="up"><h3>Parent</h3><p class="soft">Progress they can understand without reading a marks sheet.</p></div></div></div></section></div>
+
+<style>
+.bm .stick{overflow:hidden;margin-right:calc((100vw - min(1240px,100vw - max(10vw,40px)))/-2);background:var(--mist)}
+.bm .stick svg{position:absolute;inset:0;width:100%;height:100%}
+.toast{position:absolute;left:24px;right:24px;bottom:28px;max-width:400px;background:#fff;padding:16px 20px;border-radius:14px;display:flex;gap:14px;align-items:center;line-height:1.35}.toast svg{position:static!important;width:40px!important;height:40px!important;flex:none}.toast b{font-weight:500;display:block}.toast.k{animation:card .8s var(--e)}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}@keyframes ping{from{transform:scale(.5);opacity:.5}to{transform:scale(2.4);opacity:0}}
+.md{display:grid;grid-template-columns:1.1fr 1fr 1fr;margin-top:44px}.md>*{padding:16px 24px;border-bottom:1px solid #45325f}.md .h{font:400 clamp(22px,2.4vw,32px)/1.2 var(--d)}.md .k{color:#c3b6da;padding-left:0}.md .y{background:var(--v);border-color:#8e5bec}
+@media(max-width:800px){.bm .stick{margin-right:-5vw;height:52svh}.toast{left:14px;right:14px;bottom:14px;padding:11px 14px;font-size:15px}}
+@media(max-width:600px){.md{grid-template-columns:1fr 1fr}.md .k{grid-column:1/-1;border:0;padding:18px 0 4px}.md .k:empty{display:none}.md>*{padding:12px 14px}.bm .stick{margin-inline:-20px}.bm .step{min-height:46svh}}
+</style>
+<div class="view" id="v-bus-tracking" hidden><div class="wrap phd"><h1 class="sp">Bus tracking, with nothing on the bus</h1><p class="lead soft up">A new model from VRemind. The driver’s phone, the manager’s screen, the teacher’s menu and the parent’s app are one system, under one login.</p></div>
+<section class="bm"><div class="wrap dg"><div class="stick"><svg id="map" viewBox="0 40 800 960" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map with a school bus following its route"></svg><div class="toast" id="toast"><svg viewBox="0 0 526 526" aria-hidden="true"><rect x="10" y="10" width="506" height="506" rx="104" fill="#6d2fdb"/><g fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path d="M145 126Q263 112 380 126Q418 135 418 175V270Q418 310 380 322Q330 328 280 331Q272 332 265 340L204 401V327Q170 325 148 322Q109 312 109 270V175Q109 135 145 126Z"/><path d="M178 246L230 284Q238 290 246 282L335 189"/></g></svg><span><b></b><i style="font-style:normal"></i></span></div></div>
+<div><div class="step on" data-a="Driver" data-b="Trip started"><h2>The driver taps start</h2><p class="soft" style="margin-top:14px">No box to fit and no wiring. The driver signs in to VRemind with their own login and the phone becomes the tracker.</p></div><div class="step" data-a="Parent and student" data-b="Bus has been started from the school. Track here"><h2>Families hear first</h2><p class="soft" style="margin-top:14px">The moment the bus leaves, a message appears on the home screen of the app, with a link straight to the map.</p></div><div class="step" data-a="Teacher" data-b="Bus 4 is on the way"><h2>Teachers can see it too</h2><p class="soft" style="margin-top:14px">Teachers open the same live map from their own menu, so whoever is asked has the answer.</p></div><div class="step" data-a="Transport manager" data-b="3 buses, 2 active, 1 inactive"><h2>The manager runs the fleet</h2><p class="soft" style="margin-top:14px">The transport manager has a separate app view with all buses, who is driving each one, and which are active.</p></div><div class="step" data-a="Driver" data-b="Trip ended"><h2>Everyone is home</h2><p class="soft" style="margin-top:14px">The trip ends and the bus goes quiet on the map until tomorrow morning.</p></div></div></div></section>
+<section class="sec nt"><div class="wrap"><h2 class="sp">What makes it a new model</h2><div class="md"><div class="k"></div><div class="h">A fitted GPS unit</div><div class="h y">VRemind</div>
+<div class="k">On the bus</div><div>A device, a SIM card and wiring</div><div class="y">Nothing</div>
+<div class="k">The tracker</div><div>Hardware to buy and maintain</div><div class="y">The driver’s own phone</div>
+<div class="k">To see the bus</div><div>Often a separate tracking website or app</div><div class="y">The school app families already use</div>
+<div class="k">A spare bus for the day</div><div>No device, so no tracking</div><div class="y">Same driver, same phone, still tracked</div>
+<div class="k">Teachers</div><div>Usually left out</div><div class="y">Live map in their own login</div></div></div></section>
+<section class="sec"><div class="wrap"><h2 class="sp">On the road in four steps</h2><div class="sees"><div class="up"><h3>Add the driver</h3><p class="soft">Name, contact and licence number, with a username of their own.</p></div><div class="up"><h3>Add the bus</h3><p class="soft">Each bus sits in the fleet list with its status.</p></div><div class="up"><h3>Assign the two</h3><p class="soft">Link the driver to the bus for the route.</p></div><div class="up"><h3>Start the trip</h3><p class="soft">The bus appears on every map in the school.</p></div></div></div></section></div>
+<style>
+.contact{background:var(--v);color:#fff;padding-block:clamp(80px,11vw,160px) 34px;position:relative;overflow:clip}
+.contact :focus-visible{outline-color:#fff}
+.cg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px 64px;align-items:end;position:relative}
+.contact h2{font-size:clamp(42px,6.6vw,100px)}
+.cg a,.cg button{font-size:clamp(17px,1.6vw,21px)}.cg dt{color:#e3d6ff;margin-top:16px}.cg dd{overflow-wrap:anywhere}
+.cg .btn{background:#fff;color:var(--ink)}.cg .btn:hover{color:#fff}
+footer{display:flex;flex-wrap:wrap;gap:6px 30px;align-items:center;margin-top:clamp(60px,8vw,110px);padding-top:18px;border-top:1px solid #a07cf0;position:relative;font-size:16px}footer span{margin-right:auto}footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}footer a:hover{text-decoration:underline}
+@media(max-width:800px){.cg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="contact ob" id="contact"><div class="wrap"><div class="cg"><h2 class="sp">See your own school in it</h2><div class="up"><a class="btn" href="mailto:remind@vxsoftwaresolutions.com?subject=VRemind%20demo">Book a demo</a><dl><dt>Write</dt><dd><a class="lnk" href="mailto:remind@vxsoftwaresolutions.com">remind@vxsoftwaresolutions.com</a></dd><dt>Visit</dt><dd>Madhapur, Hyderabad 500081</dd></dl></div></div>
+<footer><span>© 2026 VX Software Solutions</span><a href="https://vremind.vxsoftwaresolutions.com">Log in</a><a href="https://www.vxsoftwaresolutions.com">VX Software Solutions</a><a href="#top">Back to top</a></footer></div></section></main>
+
+<script>{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>x*x*x*(x*(x*6-15)+10);
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+/* headings split into words; reveal on entry */
+$$('.sp').forEach(h=>{const t=h.innerHTML.trim().replace('<br>',' <br> ').split(/\s+/);h.innerHTML=t.map((w,i)=>w=='<br>'?w:`<span class="w" style="--n:${i}"><i>${w}</i></span>`).join(' ')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.sp,.up,.ob,.canopy').forEach(e=>io.observe(e));
+
+/* hero: the school, drawn left to right */
+{let out='';const P=(d,t,x='')=>`<path class="dr" pathLength="1" style="--t:${t}s" d="${d}" ${x}/>`;
+const tree=(x,s,t)=>{let d=`M${x} 420C${x-3} ${420-40*s} ${x+3} ${420-60*s} ${x} ${420-95*s}`;let k='';for(let i=0;i<=34;i++){const a=i/34*Math.PI*10,r=(16+26*i/34)*s;k+=(i?'L':'M')+(x+Math.cos(a)*r*(.9+rnd()*.25)).toFixed(1)+' '+(420-118*s+Math.sin(a)*r*(1+rnd()*.25)).toFixed(1)}
+ const pts=k.slice(1).split('L').map(p=>p.split(' ').map(Number));let c='M'+pts[0];for(let i=1;i<pts.length-1;i++)c+=`Q${pts[i]} ${(pts[i][0]+pts[i+1][0])/2} ${(pts[i][1]+pts[i+1][1])/2}`;return P(d,t)+P(c,t+.15)};
+out+='<defs><clipPath id="hz"><rect x="-400" y="-400" width="2400" height="820"/></clipPath></defs><g clip-path="url(#hz)"><circle class="sun" cx="1010" cy="214" r="176" fill="#6d2fdb"/></g>';
+const win=(x,y,w,h,t)=>P(`M${x} ${y+h}V${y+w/2}A${w/2} ${w/2} 0 0 1 ${x+w} ${y+w/2}V${y+h}ZM${x+w/2} ${y}V${y+h}`,t);
+out+='<path d="M520 420V262H700V232L800 176L900 232V262H1080V420Z" fill="#fff"/>';
+out+=P('M-400 420H2000',.1,'style="--t:.1s;animation-duration:3.4s"');
+out+=tree(110,1,.5)+tree(235,.72,.65)+tree(420,1.15,.9);
+out+=P('M520 420V262H700',1)+P('M508 262H700M508 250H700V262M508 250V262',1.1);
+for(let i=0;i<4;i++){out+=win(540+i*40,284,22,44,1.1+i*.06)+win(540+i*40,352,22,44,1.15+i*.06)}
+out+=P('M690 232L800 168L910 232ZM712 226L800 178L888 226Z',1.4)+P('M700 232V262M900 232V262M694 262H906M694 246H906',1.45);
+for(let i=0;i<4;i++){const x=712+i*52;out+=P(`M${x} 262V396M${x+16} 262V396M${x-4} 396H${x+20}M${x-4} 268H${x+20}`,1.5+i*.08)}
+out+=P('M776 396V318A24 24 0 0 1 824 318V396M800 294V396',1.7)+P('M694 396H906V404H694ZM684 404H916V412H684ZM674 412H926V420H674Z',1.75);
+out+=P('M800 187A14 14 0 1 1 799.9 187ZM800 193V201L806 205',1.7);
+out+=P('M900 262H1080V420M900 250H1092V262H900',1.8);
+for(let i=0;i<4;i++){out+=win(918+i*40,284,22,44,1.9+i*.06)+win(918+i*40,352,22,44,1.95+i*.06)}
+out+=P('M800 168V66',2.1)+'<path id="flag" class="fl" fill="#6d2fdb" stroke="#190b33" stroke-width="1.5"/>';
+out+=tree(1180,1.2,2.1)+tree(1320,.8,2.25)+tree(1460,1.05,2.4)+tree(1560,.7,2.5);
+out+=P('M1060 108q10-11 18 0q8-11 18 0M1112 84q8-9 14 0q6-9 14 0M660 96q9-10 16 0q7-10 16 0',2.6);
+const wh=x=>`<circle cx="${x}" cy="436" r="13" fill="#fff" stroke="#190b33" stroke-width="1.7"/><path class="wh" d="M${x-13} 436H${x+13}M${x} 423V449" stroke="#190b33"/>`;
+out+=`<path d="M-400 450H2000" stroke="#190b33" opacity=".35"/><g class="bus" stroke="#190b33" stroke-width="1.7" stroke-linejoin="round"><path fill="#fff" d="M0 436V374Q0 362 12 362H142Q152 362 156 372L164 396H174Q184 398 184 410V436Z"/><path fill="#ece5fb" d="M12 374H40V394H12ZM48 374H76V394H48ZM84 374H112V394H84ZM122 374H146L154 396H122Z"/><path fill="none" d="M0 406H184"/>${wh(38)}${wh(146)}</g>`;
+$('#scene').innerHTML=out;
+const fl=$('#flag');const wave=t=>{let a='',b='';for(let i=0;i<=12;i++){const x=800+i*5.4,y=Math.sin(t/330-i*.55)*i*.42;a+=(i?'L':'M')+x.toFixed(1)+' '+(68+y).toFixed(1);b='L'+x.toFixed(1)+' '+(102+y*1.1).toFixed(1)+b}fl.setAttribute('d',a+b+'Z')};wave(0);
+let hv=true;const hio=new IntersectionObserver(e=>{hv=e[0].isIntersecting;if(hv&&!still)requestAnimationFrame(fw)});const fw=t=>{wave(t);if(hv)requestAnimationFrame(fw)};hio.observe($('.hero'))}
+
+/* canvas helper: sized, and only running while visible */
+const stage=(cv,init,draw)=>{const x=cv.getContext('2d');let W=0,H=0,vis=false,raf=0;const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);if(W&&H){init(W,H);draw(x,W,H,performance.now())}};
+ const ro=new ResizeObserver(fit);ro.observe(cv);const loop=t=>{draw(x,W,H,t);raf=vis?requestAnimationFrame(loop):0};const vo=new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop)});vo.observe(cv)};
+
+let ART;
+/* the thread: one line, six drawings */
+const BUB=['M145 126Q263 112 380 126Q418 135 418 175V270Q418 310 380 322Q330 328 280 331Q272 332 265 340L204 401V327Q170 325 148 322Q109 312 109 270V175Q109 135 145 126Z','M178 246L230 284Q238 290 246 282L335 189'];
+{const ci=(x,y,r)=>`M${x} ${y-r}A${r} ${r} 0 1 1 ${x-.01} ${y-r}`;
+const clock=[ci(200,200,160),ci(200,200,148)];for(let i=0;i<12;i++){const a=i*Math.PI/6,r=i%3?132:120,c=Math.cos(a),s=Math.sin(a);clock.push(`M${200+c*140} ${200+s*140}L${200+c*r} ${200+s*r}`)}
+const hand=(deg,l)=>{const a=(deg-90)*Math.PI/180;return`M200 200L${200+Math.cos(a)*l} ${200+Math.sin(a)*l}`};clock.push(hand(262.5,72),hand(270,108),ci(200,200,7));
+const reg=['M90 60H310Q322 60 322 72V350Q322 362 310 362H90Q78 362 78 350V72Q78 60 90 60Z','M150 60V44H250V60M150 60V78H250V60'];for(let i=0;i<6;i++){const y=118+i*40;reg.push(`M104 ${y-12}H128V${y+12}H104Z`);if(i!=3)reg.push(`M108 ${y}L115 ${y+7}L134 ${y-16}`);reg.push(`M150 ${y}H${[290,262,280,240,285,270][i]}`)}
+const book=['M200 120C160 84 92 84 34 104V316C92 296 160 296 200 332C240 296 308 296 366 316V104C308 84 240 84 200 120V332','M34 116H22V332C90 314 160 314 200 348C240 314 310 314 378 332V116H366'];for(let i=0;i<5;i++){const y=144+i*30;book.push(`M60 ${y-12}C100 ${y-20} 140 ${y-18} 176 ${y+4}`);book.push(`M224 ${y+4}C260 ${y-18} 300 ${y-20} 340 ${y-12}`)}
+const rec=['M96 38H304V362L286 344L268 362L250 344L232 362L214 344L196 362L178 344L160 362L142 344L124 362L110 346L96 362Z','M152 92H250M152 124H250M152 92H182C238 92 238 158 182 158H152L222 226','M124 262H210M256 262H278','M124 290H190M250 290H278','M124 318H226M244 318H278'];
+const bus=['M30 282V142Q30 112 60 112H296Q320 112 329 138L343 190H358Q376 192 376 214V282H340M268 282H140M68 282H30','M50 134H110V186H50ZM122 134H182V186H122ZM194 134H254V186H194Z','M268 134H306L322 190H268V282','M30 216H268M284 216H310',ci(104,282,34),ci(104,282,14),ci(304,282,34),ci(304,282,14),'M358 232H376','M0 316H400','M60 338H110M180 338H230M300 338H350'];
+const msg=BUB;
+const sets=[[clock,200,200],[reg,200,205],[book,200,215],[rec,200,200],[bus,200,220],[msg,263,256]];
+ART={clock,reg,book,rec,bus,msg:BUB.map(d=>d)};
+const N=1500,ns='http://www.w3.org/2000/svg',sv=document.createElementNS(ns,'path');
+const shapes=sets.map(([raw,cx,cy])=>{const ss=raw.flatMap(d=>d.split(/(?=M)/));const len=ss.map(d=>{sv.setAttribute('d',d);return sv.getTotalLength()}),tot=len.reduce((a,b)=>a+b,0);const X=new Float32Array(N),Y=new Float32Array(N),U=new Uint8Array(N);let k=0;ss.forEach((d,j)=>{sv.setAttribute('d',d);const n=j==ss.length-1?N-k:Math.max(3,Math.round(N*len[j]/tot));for(let i=0;i<n&&k<N;i++,k++){const p=sv.getPointAtLength(len[j]*i/(n-1||1));X[k]=p.x-cx;Y[k]=p.y-cy;U[k]=i==0?1:0}});return{X,Y,U}});
+const steps=$$('#day .step'),cv=$('#thread');let cur=0;const px=new Float32Array(N),py=new Float32Array(N),pu=new Float32Array(N);
+const target=()=>{const mob=innerWidth<=800,line=innerHeight*(mob?.68:.5),c=steps.map(s=>{const r=s.getBoundingClientRect();return mob?r.top+r.height*.35:r.top+r.height/2});let p=0;if(c[0]>=line)p=0;else if(c[5]<=line)p=5;else for(let i=0;i<5;i++)if(c[i]<line&&c[i+1]>=line)p=i+(line-c[i])/(c[i+1]-c[i]);const on=Math.round(p);steps.forEach((s,i)=>s.classList.toggle('on',i==on));const f=p%1;return Math.floor(p)+cl((f-.22)/.56)};
+stage(cv,()=>{},(x,W,H,t)=>{const g=target();cur+=(g-cur)*(still?1:.09);if(Math.abs(g-cur)<.0004)cur=g;const a=Math.min(5,Math.floor(cur)),b=Math.min(5,a+1),f=cur-a,A=shapes[a],B=shapes[b],k=Math.min(W*.88/400,H*.74/400,1.45),ox=W/2,oy=H/2+(innerWidth>800?10:26);
+x.clearRect(0,0,W,H);
+const q=cur/5,ang=Math.PI*(1-q),sr=112*k,sw=Math.max(0,Math.min(130*k,W/2-sr-2));x.fillStyle='#ece5fb';x.beginPath();x.arc(ox+Math.cos(ang)*sw,oy+60*k-Math.sin(ang)*150*k,sr,0,7);x.fill();
+for(let i=0;i<N;i++){const u=sm(cl(f*1.55-.55*i/N)),w=Math.sin(Math.PI*u)*62;px[i]=ox+k*(A.X[i]+(B.X[i]-A.X[i])*u+w*Math.sin(i*.011+t*.0006));py[i]=oy+k*(A.Y[i]+(B.Y[i]-A.Y[i])*u+w*Math.cos(i*.0083+t*.0005));const pa=A.U[i]?u:1,pb=B.U[i]?1-u:1;pu[i]=i?Math.min(pa,pb):0}
+x.lineWidth=Math.max(1.5,1.75*k);x.lineJoin=x.lineCap='round';x.strokeStyle='#190b33';x.beginPath();for(let i=0;i<N;i++)pu[i]<.98?x.moveTo(px[i],py[i]):x.lineTo(px[i],py[i]);x.stroke();
+for(let i=1;i<N;i++)if(pu[i]>.03&&pu[i]<.98){x.globalAlpha=pu[i]*(A.U[i]&&B.U[i]?0:.7);x.beginPath();x.moveTo(px[i-1],py[i-1]);x.lineTo(px[i],py[i]);x.stroke()}x.globalAlpha=1;
+if(!still){const h=Math.floor(t*.17)%(N+160);x.strokeStyle='#6d2fdb';x.lineWidth=2.8*k;for(let j=0;j<110;j++){const i=h-j;if(i>0&&i<N&&pu[i]>.98){x.globalAlpha=1-j/110;x.beginPath();x.moveTo(px[i-1],py[i-1]);x.lineTo(px[i],py[i]);x.stroke()}}x.globalAlpha=1}})}
+
+/* class tree */
+{const names='Aarav K,Ananya R,Ishaan P,Diya S,Vihaan M,Saanvi T,Kabir N,Meera J,Rohan D,Tara V,Arjun B,Nisha G,Dev L,Pooja C,Kiran H,Riya A,Sameer Y,Lakshmi E,Neel W,Kavya U,Manav O,Sneha I,Yash F,Aditi Q,Om Z,Ira X,Veer Ch,Zoya Kh,Raghav Sh,Mira Th,Jay Pr,Asha Bh,Nikhil Ra'.split(',');
+const mk=s=>{seed=s;return names.map((n,i)=>[i,rnd()+(33-i)*.012])};const base=mk(11),E=[base,mk(57).map((v,i)=>[i,v[1]*.6+base[i][1]*.7]),mk(91).map((v,i)=>[i,v[1]*.8+base[i][1]*.5])].map(l=>{const o=[];l.slice().sort((a,b)=>b[1]-a[1]).forEach((v,k)=>o[v[0]]=k);return o});
+const exn=['unit test','quarterly exam','half-yearly exam'];let drawBump=()=>{};let bsel=E[2].indexOf(1);
+const mount=(root,linked)=>{const box=$('.canopy',root);let ex=0,sel=E[0].indexOf(0),slots=[];
+const info=()=>{$('.pn',root).textContent=names[sel];const k=E[ex][sel]+1,d=ex?E[ex-1][sel]+1-k:0;$('.pr',root).textContent=`Rank ${k} of 33 in the ${exn[ex]}`+(d>0?`, up ${d}`:d<0?`, down ${-d}`:'')+'. Sample class.';$$('.lf',box).forEach((g,i)=>g.classList.toggle('sel',i==sel))};
+const place=()=>{$$('.lf',box).forEach((g,i)=>{const k=E[ex][i],q=slots[k];g.style.transform=`translate(${q[0]}px,${q[1]}px)`;g.style.setProperty('--t',k*18+'ms');g.classList.toggle('top',k<3)});info()};
+const build=()=>{const W=box.clientWidth,H=box.clientHeight,sml=W<560,R=sml?12:W>850?22:19,rows=[1,3,5,7,8,9],cx=W/2,top=R+8,span=H*.56;slots=[];rows.forEach((n,j)=>{const hw=Math.min(W/2-R-2,(W/2-R-2)*Math.sin((j+.35)/5.2*Math.PI*.5+.02)*1.02);for(let i=0;i<n;i++){const u=n==1?0:i/(n-1)*2-1;slots.push([cx+u*hw,top+span*j/5+u*u*R*1.6])}});
+const ty=H-96,ry=H-26;let h=`<svg role="img" aria-label="Sample class of 33 students arranged as a tree by exam rank"><path class="br" pathLength="1" style="--t:0s;stroke-width:3" d="M${cx} ${ry}V${ty}"/>`;for(let k=32;k>=0;k--){const[a,b]=slots[k];h+=`<path class="br" pathLength="1" style="--t:${.35+(33-k)*.025}s" d="M${cx} ${ty}C${cx+(a-cx)*.08} ${ty-(ty-b)*.55} ${a+(cx-a)*.12} ${b+(ty-b)*.4} ${a} ${b}"/>`}
+[[ry,'Principal'],[ty,'Class teacher']].forEach(([y,l])=>h+=`<circle cx="${cx}" cy="${y}" r="${sml?9:11}" fill="#fff"/><text x="${cx+22}" y="${y+5}" style="text-anchor:start;font-size:15px">${l}</text>`);
+names.forEach((n,i)=>{const ini=n.split(' ').map(q=>q[0]).join('');h+=`<g class="lf" data-i="${i}" style="--u:${.9+(33-E[ex][i])*.03}s"><g class="s"><circle r="${R+4}" style="fill:transparent;stroke:none"/><circle r="${R}"/>${sml?'':`<text y="4.5">${ini}</text>`}</g></g>`});box.innerHTML=h+'</svg>';place()};
+const pk=e=>{const g=e.target.closest('.lf');if(g&&+g.dataset.i!=sel){sel=+g.dataset.i;info();if(linked){bsel=sel;drawBump()}}};box.addEventListener('pointerover',pk);box.addEventListener('click',pk);
+let lw=0;const tro=new ResizeObserver(()=>{if(box.clientWidth&&box.clientWidth!=lw){lw=box.clientWidth;build()}});tro.observe(box);
+const bs=$$('.seg button',root);bs.forEach((b,i)=>b.onclick=()=>{ex=i;bs.forEach((c,j)=>c.setAttribute('aria-pressed',j==i));place()})};
+mount($('#tree'));mount($('#v-class-tree .tree'),true);
+/* bump chart */
+const bp=$('#bump');drawBump=()=>{const W=bp.clientWidth,H=bp.clientHeight;if(!W)return;const big=W>640,l=30,rr=big?110:74,X=[l,l+(W-l-rr)/2,W-rr],Y=k=>48+k*(H-64)/32;let h='<svg role="img" aria-label="Rank of each sample student across three exams">';['Unit test','Quarterly','Half-yearly'].forEach((t,i)=>h+=`<text x="${X[i]}" y="18" text-anchor="${i?i==2?'end':'middle':'start'}" style="font-size:15px;fill:#fff">${t}</text>`);
+const P=i=>{const y=E.map(e=>Y(e[i])),m=(X[1]-X[0])*.5;return`M${X[0]} ${y[0]}C${X[0]+m} ${y[0]} ${X[1]-m} ${y[1]} ${X[1]} ${y[1]}S${X[2]-m} ${y[2]} ${X[2]} ${y[2]}`};
+names.forEach((n,i)=>h+=`<path d="${P(i)}"/>`);names.forEach((n,i)=>{if(big&&i!=bsel)h+=`<text x="${X[2]+14}" y="${Y(E[2][i])+4}">${n}</text>`});
+h+=`<path class="on" d="${P(bsel)}"/>`;E.forEach((e,j)=>h+=`<circle cx="${X[j]}" cy="${Y(e[bsel])}" r="13" fill="#fff"/><text x="${X[j]}" y="${Y(e[bsel])+4.5}" text-anchor="middle" style="fill:#190b33">${e[bsel]+1}</text>`);h+=`<text class="on-t" x="${X[2]+18}" y="${Y(E[2][bsel])+5}">${names[bsel]}</text>`;names.forEach((n,i)=>h+=`<path class="hit" data-i="${i}" d="${P(i)}"/>`);bp.innerHTML=h+'</svg><p class="soft" style="position:absolute;top:100%;margin-top:12px;font-size:14px">Sample class</p>'};
+const bpk=e=>{const g=e.target.closest('.hit');if(g&&+g.dataset.i!=bsel){bsel=+g.dataset.i;drawBump()}};bp.addEventListener('pointermove',bpk);bp.addEventListener('click',bpk);const bro=new ResizeObserver(()=>drawBump());bro.observe(bp)}
+
+/* line art for features, clients and tree steps */
+{const art=(ss,w=5,vb='0 0 400 400')=>`<svg class="ink" viewBox="${vb}" aria-hidden="true">${ss.flatMap(d=>d.split(/(?=M)/)).map((d,i)=>`<path pathLength="1" stroke-width="${w}" style="--t:${Math.min(i*.06,1)}s" d="${d}"/>`).join('')}</svg>`;
+const ci=(x,y,r)=>`M${x} ${y-r}A${r} ${r} 0 1 1 ${x-.01} ${y-r}`;
+const off=['M60 350V130L200 60L340 130V350M30 350H370M170 350V270A30 30 0 0 1 230 270V350','M100 170H140V220H100ZM180 170H220V220H180ZM260 170H300V220H260Z'],chart=['M50 40V350H370M90 350V260H140V350M180 350V200H230V350M270 350V120H320V350','M80 210L160 150L240 120L330 50'],tick=['M40 120H360V170A30 30 0 0 0 360 230V290H40V230A30 30 0 0 0 40 170Z','M130 130V150M130 180V200M130 220V240M130 262V280','M180 205L225 240L300 160'],phone=['M130 30H270Q296 30 296 56V344Q296 370 270 370H130Q104 370 104 344V56Q104 30 130 30Z','M176 54H224','M150 110H250V170H150ZM150 190H250M150 220H220M150 250H240M150 310H250'];
+const F=[['Academics',ART.book,'From the first timetable to the last report.',['Classes, sections and subjects','Staff and class timetables','Syllabus and Syllabus Manager','Exams and marks by section','Homework for students','Class Tree']],
+['Administration',off,'The records every other part depends on.',['Student and teacher profiles','Academic years','Activity board and notices','Complaints, assigned and followed up','Import, export and print']],
+['Attendance and HR',ART.clock,'Staff hours that turn into salaries without a spreadsheet.',['Class attendance, period by period','Teacher punch-in and punch-out with GPS','Individual and collective shifts','Late reasons and pending approvals','Attendance-based payroll','Automatic payslips to download']],
+['Fees',ART.rec,'Every rupee expected, collected and due.',['Fee master and fee collection','Transactions with UTR numbers','Due payments','Waiver management','Fee Reset to correct a wrong entry','Fee details on the parent’s phone']],
+['Transport',ART.bus,'The whole fleet, tracked from mobile phones.',['Drivers and buses','Driver mobile app','Transport manager mobile app','Live tracking for teachers and parents','“Bus has started” message to families']],
+['Communication',ART.msg,'School to home, without the paper slip.',['Announcements','Email and SMS','Notices in regional languages','Reminders on the app home screen']],
+['Analytics',chart,'One school or twenty, on one screen.',['Founder dashboard','Multi-school comparison','Branch leaderboards','Exam results by subject','Reports to export']],
+['Support',tick,'Help from the people who build it.',['Raise a ticket inside the app','Choose type and priority','Attach screenshots or documents','Follow the status until it is solved']],
+['Mobile apps',phone,'One app that opens the right door for each person.',['Founder and principal','Teacher','Parent and student','Driver','Transport manager']]];
+$('#fx').innerHTML=F.map(f=>`<section class="fx up">${art(f[1],5,f[0]=='Communication'?'63 56 400 400':'0 0 400 400')}<div><h2>${f[0]}</h2><p class="soft">${f[2]}</p></div><ul>${f[3].map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('');
+/* Client quotes: paste each client's own words in q and they appear on the page. */
+const clients=[{n:'Bindhu',w:'MD, standalone school',d:'One campus where the office, the staff room and every family work from the same app.',q:'',k:1},{n:'Amarnath',w:'Owner, multiple schools',d:'Several schools under one login, with every branch side by side on the founder dashboard.',q:'',k:4}];
+const hs=(x,k)=>[`M${x-64*k} 190V${190-76*k}L${x} ${190-124*k}L${x+64*k} ${190-76*k}V190M${x-12*k} 190V${190-34*k}A${12*k} ${12*k} 0 0 1 ${x+12*k} ${190-34*k}V190M${x-46*k} ${190-62*k}H${x-26*k}V${190-38*k}H${x-46*k}ZM${x+26*k} ${190-62*k}H${x+46*k}V${190-38*k}H${x+26*k}ZM${x} ${190-124*k}V${190-160*k}L${x+26*k} ${190-150*k}L${x} ${190-140*k}`];
+$('#cl2').innerHTML=clients.map(c=>`<div class="up">${art(['M0 190H500',...(c.k==1?hs(110,1.1):[0,1,2,3].flatMap(i=>hs(62+i*125,[.8,1.05,.7,.9][i]*.82)))],1.7,'0 0 500 190').replace('<svg','<svg preserveAspectRatio="xMinYMax meet"')}<h3>${c.n}</h3><p class="who">${c.w}</p>${c.q?`<blockquote></blockquote>`:`<p class="soft">${c.d}</p>`}</div>`).join('');clients.filter(c=>c.q).forEach((c,i)=>$$('#cl2 blockquote')[i].textContent='“'+c.q+'”');
+const leaf=(x,y,q=13)=>ci(x,y,q),tr=n=>{const o=['M100 190V130'],L=[[100,24],[60,52],[140,52],[28,88],[100,74],[172,88]].slice(6-n);L.forEach(([x,y])=>o.push(`M100 130C100 ${y+50} ${x} ${y+50} ${x} ${y+13}`,leaf(x,y)));return o};
+const G=[['Marks go in','Teachers enter marks for each exam, section by section, as they do already.',['M30 20H170V180H30ZM50 55H110M50 90H120M50 125H100M50 155H112M135 48H155V62H135ZM135 83H155V97H135ZM135 118H155V132H135Z']],['Ranks are worked out','VRemind totals the results and puts the class in order. Nobody sorts a sheet.',['M20 180V130H70V180M75 180V40H125V180M130 180V90H180V180M10 180H190','M92 78L100 70V105']],['Everyone finds a place','Principal at the root, class teacher as the trunk, students in the branches by rank.',tr(6)],['The next exam moves it','New marks, new places. The tree rearranges through the academic year.',['M40 120A66 66 0 0 1 150 66M150 66L152 40M150 66L124 64M160 92A66 66 0 0 1 50 146M50 146L48 172M50 146L76 148',leaf(100,106,18)]]];
+$('#grow').innerHTML=G.map(g=>`<div class="up">${art(g[2],1.7,'0 0 200 200').replace('<svg','<svg preserveAspectRatio="xMinYMid meet"')}<h3>${g[0]}</h3><p class="soft">${g[1]}</p></div>`).join('');
+let li=[];for(let i=0;i<9;i++)li.push(`M20 ${20+i*27}H34M50 ${20+i*27}H${[190,160,205,150,180,170,200,140,175][i]}`);$('#lsA').outerHTML=art(li,1.7,'0 0 240 260').replace('<svg','<svg preserveAspectRatio="xMinYMid meet"');
+const bt=['M170 250V190',leaf(170,250,6)];[[170,20],[110,46],[230,46],[60,84],[135,78],[205,78],[280,84],[24,132],[90,124],[170,118],[250,124],[316,132]].forEach(([x,y])=>bt.push(`M170 190C170 ${y+55} ${x} ${y+60} ${x} ${y+12}`,leaf(x,y,12)));$('#lsB').outerHTML=art(bt,1.7,'0 0 340 260').replace('<svg','<svg preserveAspectRatio="xMinYMid meet"');
+$$('#fx .up,#cl2 .up,#grow .up').forEach(e=>io.observe(e))}
+
+/* bus map driven by scroll */
+{const m=$('#map'),RD='M150 735V600H330V430H560V250H400V160',rd=d=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="30"/>`;
+let h='<rect y="-100" width="800" height="1200" fill="#ece5fb"/><path d="M-20 330C120 300 170 380 250 330S300 120 260 -20H-20Z" fill="#dccffa"/><path d="M620 520H760V660H620ZM400 680H510V800H400Z" fill="#dccffa"/>';
+h+=['M-20 600H820','M150 -20V1060','M-20 430H820','M330 180V1060','M560 -20V1060','M300 250H820','M400 -20V600','M-20 860H820','M-20 960H820','M700 -20V1060','M300 120H820'].map(rd).join('');
+h+=`<path d="${RD}" fill="none" stroke="#b99af2" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/><path id="done" pathLength="1" d="${RD}" fill="none" stroke="#6d2fdb" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/>`;
+h+=[[250,600],[330,500],[460,430],[560,330]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="9" fill="#fff" stroke="#6d2fdb" stroke-width="4"/>`).join('');
+const other=(x,y,a,c)=>`<rect x="-20" y="-10" width="40" height="20" rx="5" fill="${c}" transform="translate(${x} ${y}) rotate(${a})"/>`;h+=other(700,500,90,'#9b85c9')+other(250,860,0,'#9b85c9');
+h+='<g transform="translate(150 765)" fill="#fff" stroke="#190b33" stroke-width="2.5" stroke-linejoin="round"><path d="M-62 40V-12H-26L0 -34L26 -12H62V40Z"/><path fill="#6d2fdb" d="M0 -34V-66L26 -57L0 -48"/><path fill="none" d="M-9 40V14A9 9 0 0 1 9 14V40M-50 4H-34V20H-50ZM34 4H50V20H34Z"/></g><g transform="translate(400 132)" fill="#fff" stroke="#190b33" stroke-width="2.5" stroke-linejoin="round"><path d="M-30 28V-6L0 -30L30 -6V28Z"/><path fill="none" d="M-7 28V8H7V28"/></g>';
+h+='<g id="mb"><circle class="ping" r="34" fill="#6d2fdb"/><g id="mr"><rect x="-32" y="-15" width="64" height="30" rx="7" fill="#190b33"/><rect x="14" y="-11" width="10" height="22" rx="3" fill="#b99af2"/><rect x="-25" y="-9" width="32" height="18" rx="3" fill="#6d2fdb"/></g></g>';m.innerHTML=h;
+const d=$('#done'),L=d.getTotalLength(),st=$$('#v-bus-tracking .step'),ts=$('#toast'),sec=$('#v-bus-tracking .bm');let cur=0,on=-1,run=false,ang=-90;
+const tick=()=>{const mob=innerWidth<=800,line=innerHeight*(mob?.7:.5),c=st.map(e=>{const q=e.getBoundingClientRect();return mob?q.top+q.height*.35:q.top+q.height/2}),n=st.length-1;let p=0;if(c[n]<=line)p=n;else for(let i=0;i<n;i++)if(c[i]<line&&c[i+1]>=line)p=i+(line-c[i])/(c[i+1]-c[i]);const k=Math.round(p);if(k!=on){on=k;st.forEach((e,i)=>e.classList.toggle('on',i==k));$('b',ts).textContent=st[k].dataset.a;$('i',ts).textContent=st[k].dataset.b;ts.classList.remove('k');void ts.offsetWidth;ts.classList.add('k')}
+cur+=(p/n-cur)*(still?1:.08);const l=cur*L,a=d.getPointAtLength(Math.max(0,l-9)),b=d.getPointAtLength(Math.min(L,l+9)),q=d.getPointAtLength(l);let t=Math.atan2(b.y-a.y,b.x-a.x)*57.2958;ang+=(((t-ang)%360+540)%360-180)*.25;d.setAttribute('stroke-dashoffset',1-cur);$('#mb').setAttribute('transform',`translate(${q.x} ${q.y})`);$('#mr').setAttribute('transform',`rotate(${ang})`);if(run)requestAnimationFrame(tick)};
+const bo=new IntersectionObserver(e=>{const was=run;run=e[0].isIntersecting;if(run&&!was)requestAnimationFrame(tick)});bo.observe(sec)}
+
+/* roles */
+{const card=(h,v='')=>`<div class="c ${v}">${h}</div>`,row=(a,b)=>`<div class="r"><span>${a}</span><b>${b}</b></div>`,bar=(a,n)=>row(a,n+'%')+`<div class="mt"><i style="width:${n}%"></i></div>`;
+const map=(n)=>`<svg viewBox="0 0 262 170" style="display:block;width:100%" fill="none"><path d="M-5 40H270M-5 120H270M60-5V180M190-5V180M-5 165L130-5M120 180L270 70" stroke="#e3dcf0" stroke-width="7"/><path class="route" pathLength="1" d="M22 150V120H60V40H190V92L240 92" stroke="#6d2fdb" stroke-width="3"/><circle cx="22" cy="150" r="6" fill="#190b33"/><circle cx="240" cy="92" r="6" fill="#190b33"/>${[[60,40],[190,70],[120,120]].slice(0,n).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#6d2fdb" stroke="#fff" stroke-width="3"/>`).join('')}</svg>`;
+const R=[['Founder','Every branch on one screen, with leaderboards that show which school leads and which needs help.','Good morning','All branches',card('<span>Students across branches</span><div class="n">2,840</div>','v')+card('<b style="font-weight:500">Leaderboard</b>'+bar('City campus',94)+bar('Lake Road',88)+bar('Hill View',81))+card(row('Fees collected','76%')+row('Staff present','118 of 124'))],
+['Principal','Academic oversight in a glance: attendance, syllabus progress, exam results and approvals waiting.','Good morning','Lake Road School',card('<span>Present today</span><div class="n">612 of 640</div>','v')+card('<b style="font-weight:500">Syllabus covered</b>'+bar('Class 10',72)+bar('Class 9',64))+card('<b style="font-weight:500">Pending approval</b>'+row('Late punch-in','Priya M')+'<div class="pb">Approve</div>')],
+['Teacher','Punch in, take attendance, enter marks, follow the syllabus and collect the payslip, all in one place.','Good morning','General shift, 8:45 to 4:15',card('<span>On shift for</span><div class="n" id="tick">02:14:36</div><div class="pb l" style="background:#fff">Punch out</div>','v')+card('<b style="font-weight:500">Today’s classes</b>'+row('Class 8 B, Maths','9:15')+row('Class 9 A, Maths','11:00')+row('Class 10 B, Maths','2:10'))+card(row('October payslip','Ready'))],
+['Parent and student','Attendance, marks, fees and news from school, without a single phone call.','Hello','Ananya, Class 8 B',card('<span>Class rank</span><div class="n">4 of 33</div>','v')+card(bar('Attendance',96)+row('Homework today','Maths, Telugu'))+card(row('Term 2 fee due','₹12,500')+'<div class="pb">View fee details</div>')],
+['Driver','One button starts the trip. The phone does the tracking.','Route 4','Morning pickup',card(map(1))+card('<span>Next stop</span><div class="n">Lake Road</div>','v')+card(row('Stops left','5 of 9')+'<div class="pb">End trip</div>')],
+['Transport manager','The whole fleet live, with drivers, buses and routes to hand.','Live tracking','Three buses out',card(map(3))+card(row('Bus 1','On the way')+row('Bus 2','At school')+row('Bus 4','On the way'))+card(row('Drivers on duty','3'))]];
+const L=$('#roles'),app=$('#app'),gate=$('#gate');L.innerHTML=R.map((r,i)=>`<div class="role"><button aria-expanded="false">${r[0]}</button><div><p class="soft">${r[1]}</p></div></div>`).join('');
+let tm=[];const fill=i=>{app.innerHTML=`<h4>${R[i][2]}<small>${R[i][3]}</small></h4>`+R[i][4];$$('.c',app).forEach((c,j)=>c.style.setProperty('--i',j))};
+const go=(i,first)=>{$$('.role',L).forEach((e,j)=>{e.classList.toggle('on',j==i);$('button',e).setAttribute('aria-expanded',j==i)});tm.forEach(clearTimeout);tm=[];if(first||still)return fill(i);
+$('#who').textContent='Signing in';gate.classList.remove('open');void gate.offsetWidth;gate.classList.add('open');tm.push(setTimeout(()=>{$('#who').textContent='Welcome, '+R[i][0].toLowerCase();app.innerHTML=''},800),setTimeout(()=>{gate.classList.remove('open');fill(i)},1500))};
+$$('.role button',L).forEach((b,i)=>b.onclick=()=>go(i));go(0,true);
+let sec=8076;const tk=setInterval(()=>{const e=$('#tick');sec++;if(e)e.textContent=[sec/3600|0,(sec/60|0)%60,sec%60].map(v=>String(v).padStart(2,'0')).join(':')},1000)}
+
+/* 10,000 dots */
+{const n=10000,S=new Float32Array(n*2),G=new Float32Array(n*2),M=new Float32Array(n*2),dl=new Float32Array(n);let cur=0,dot=2;const sec=$('#year');for(let i=0;i<n;i++)dl[i]=((i*7919)%n)/n;
+stage($('#dots'),(W,H)=>{seed=23;dot=cl(Math.sqrt(W*H)/480,1.1,2.1);for(let i=0;i<n;i++){S[i*2]=rnd()*W;S[i*2+1]=rnd()*H}
+const cols=W<H*1.15?(W<H*.75?2:3):5,rows=Math.ceil(10/cols),cw=Math.min(W*.94/cols,320),ch=H*.94/rows,r=Math.min(cw,ch)*.43;for(let i=0;i<n;i++){const g=i%10,j=i/10|0,rw=g/cols|0,inr=rw==rows-1&&10%cols?10%cols:cols,a=j*2.39996,q=r*Math.sqrt((j+.5)/1000);G[i*2]=W/2+((g%cols)-(inr-1)/2)*cw+Math.cos(a)*q;G[i*2+1]=H*.48+(rw-(rows-1)/2)*ch+Math.sin(a)*q}
+const z=420,o=document.createElement('canvas');o.width=o.height=z;const c=o.getContext('2d',{willReadFrequently:true});c.translate(-53,-46);c.lineWidth=26;c.lineCap=c.lineJoin='round';BUB.forEach(d=>c.stroke(new Path2D(d)));const D=c.getImageData(0,0,z,z).data,pts=[];for(let i=0;i<z*z;i++)if(D[i*4+3]>120)pts.push(i);const k=Math.min(W*.9,H*.96)/330;for(let i=0;i<n;i++){const p=pts[Math.floor(rnd()*pts.length)];M[i*2]=W/2+(p%z+rnd()-210)*k;M[i*2+1]=H*.48+((p/z|0)+rnd()-214)*k}},
+(x,W,H,t)=>{const r=sec.getBoundingClientRect(),room=r.height-innerHeight,g=still?2:cl(-r.top/(room*.86)+.0)*2;const gg=Math.floor(g)+sm(cl(((g%1)-.1)/.75));cur+=((g>=2?2:gg)-cur)*(still?1:.1);x.clearRect(0,0,W,H);x.fillStyle=cur>1.5?'#6d2fdb':'#190b33';const first=cur<=1,A=first?S:G,B=first?G:M,f=first?cur:cur-1,mid=Math.sin(Math.PI*f)*26;const mix=cl(cur-.6);x.fillStyle=`rgb(${25+84*mix|0},${11+36*mix|0},${51+168*mix|0})`;
+for(let i=0;i<n;i++){const u=sm(cl(f*1.6-.6*dl[i])),j=i*2,w=first&&f<1?(1-u)*5:0;x.fillRect(A[j]+(B[j]-A[j])*u+mid*Math.sin(i*1.7)+w*Math.sin(t*.0007+i),A[j+1]+(B[j+1]-A[j+1])*u+mid*Math.cos(i*2.3)+w*Math.cos(t*.0006+i),dot,dot)}})}
+
+/* vision words, nav, plans */
+const vis=$('#vis');vis.innerHTML=vis.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const vw=$$('span',vis);
+let ly=0;const onS=()=>{const y=scrollY,n=$('.nav');n.classList.toggle('st',y>40);if(Math.abs(y-ly)>6){n.classList.toggle('hid',y>ly&&y>500);ly=y}const r=vis.getBoundingClientRect(),p=still?1:cl((innerHeight*.9-r.top)/(innerHeight*.5));vw.forEach((s,i)=>s.classList.toggle('on',i<p*vw.length+.01))};addEventListener('scroll',onS,{passive:true});onS();
+
+/* pages: #features, #class-tree, #bus-tracking; anything else is a place on the home page */
+const pages=['features','class-tree','bus-tracking'],tt={features:'VRemind Features','class-tree':'VRemind Class Tree','bus-tracking':'VRemind Bus Tracking'},veil=$('.veil'),mbt=$('.mb');let view='home',vt=[];
+const menu=o=>{document.body.classList.toggle('mo',o);mbt.setAttribute('aria-expanded',o)};mbt.onclick=()=>menu(!document.body.classList.contains('mo'));addEventListener('keydown',e=>{if(e.key=='Escape')menu(false)});
+const jump=k=>{const t=k&&!pages.includes(k)&&document.getElementById(k);if(t&&k!='top')t.scrollIntoView({behavior:'instant'});else scrollTo({top:0,behavior:'instant'})};
+const show=(v,k)=>{view=v;$$('.view').forEach(e=>e.hidden=e.id!='v-'+v);document.body.classList.toggle('sub',v!='home');document.title=tt[v]||'VRemind School Platform';jump(k);$('.nav').classList.remove('hid');ly=scrollY};
+const route=first=>{const k=location.hash.slice(1);menu(false);if(k=='contact'){if(first)jump(k);return}const v=pages.includes(k)?k:'home';if(v==view){if(pages.includes(k)||k=='top')scrollTo({top:0});return}if(first||still)return show(v,k);
+vt.forEach(clearTimeout);veil.className='veil';void veil.offsetWidth;veil.classList.add('a');vt=[setTimeout(()=>{show(v,k);veil.className='veil a b'},540),setTimeout(()=>veil.className='veil',1450)]};
+addEventListener('hashchange',()=>route(false));document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash==location.hash){const k=a.hash.slice(1);menu(false);if(pages.includes(k)||k=='top')scrollTo({top:0});else document.getElementById(k)?.scrollIntoView()}});if(location.hash.length>1)route(true);
+}</script></body></html>
