@@ -21,11 +21,6 @@ export default function LeadershipPage() {
       role: "Co-Founder & CFO",
       bio: "Hi, I'm Pradeep — a Chartered Accountant and the CFO at VX. I bring over 5 years of experience in finance and accounting to the table. Numbers are my language, and I make sure every financial process we run is sharp, compliant, and optimized. At VX, I'm focused on building a financially strong, transparent, and trustworthy ecosystem for our clients and teams.",
     },
-    {
-      name: "Dr. V Deepak Kumar",
-      role: "President, V Healthcare Division",
-      bio: "I'm Dr. Deepak Kumar — MBBS, MD in General Medicine — and President of our healthcare division. With 15 years in medical practice, I've seen first-hand how important efficient RCM is for patient care. Starting this journey was not just a professional decision, but a personal passion. Through VX, I aim to blend clinical understanding with operational excellence to truly support healthcare institutions.",
-    },
   ]
 
   const containerVariants = {
