@@ -15,7 +15,13 @@ export default function Portfolio() {
           bgColor: "#7134DD33",
           textColor: "#7134DD",
         },
-      
+        {
+          title: "Invoicing (GST)",
+          link: "/books/",
+          subtitle: "V Books",
+          bgColor: "#B08D4A33",
+          textColor: "#DCC189",
+        },
       ],
     },
     {
