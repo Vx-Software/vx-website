@@ -1,0 +1,4 @@
+.brand--vservices{display:flex;align-items:baseline;gap:2px;font:600 clamp(27px,2.45vw,39px)/.75 "DM Sans",Arial,sans-serif!important;letter-spacing:-.13em!important}
+.brand--vservices span{font:500 1em/.75 "Playfair Display",Georgia,serif!important;letter-spacing:-.14em;margin:0!important}
+.brand--vservices small{align-self:center;margin-left:14px;font:500 8px/1.25 "DM Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+@media(max-width:600px){.brand--vservices{font-size:29px!important}.brand--vservices small{display:none}}

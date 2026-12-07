@@ -1,0 +1,4 @@
+.project--consulting:before{background:radial-gradient(circle at 80% 20%,#319e9a 0,transparent 32%),linear-gradient(110deg,#104f57,#102935)}
+.project--infrastructure:before{background:radial-gradient(circle at 79% 20%,#d9a14b 0,transparent 31%),linear-gradient(110deg,#785226,#2f271b)}
+.project--devops:before{background:radial-gradient(circle at 80% 18%,#4c84e5 0,transparent 32%),linear-gradient(110deg,#274ea7,#121d46)}
+.project--consulting h3 i,.project--infrastructure h3 i,.project--devops h3 i{font-family:"Playfair Display",Georgia,serif;font-weight:500}
