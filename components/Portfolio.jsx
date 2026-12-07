@@ -10,7 +10,7 @@ export default function Portfolio() {
       items: [
         {
           title: "School(ERP)",
-          link: "/products",
+          link: "/vremind/",
           subtitle: "V Remind",
           bgColor: "#7134DD33",
           textColor: "#7134DD",
