@@ -25,6 +25,9 @@ jobs:
       - name: Build and export static site
         run: npm run build
 
+      - name: Use redesigned home page
+        run: cp ./site/index.html ./out/index.html
+
       - name: Add CNAME file
         run: echo "www.vxsoftwaresolutions.com" > ./out/CNAME
 
