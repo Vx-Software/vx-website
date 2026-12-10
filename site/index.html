@@ -233,7 +233,7 @@ if(G>.001&&d<.6){float sh=exp(-max(sd(p+vec2(-.03,.07)),0.)*7.)*.34*G;c=mix(c,c*
  c=mix(c,g,G*(1.-smoothstep(-px,px,d)));}}
 gl_FragColor=vec4(clamp(c,0.,1.),1.);}`);
 gl.linkProgram(pr);if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);const U={};'Z C M S R G T Q E H A B'.split(' ').forEach(k=>U[k]=gl.getUniformLocation(pr,k));
-const X=L.flat(),V=X.map(()=>0);let c=null,mx=0,my=0,tx=0,ty=0,q=Math.min(devicePixelRatio||1,1.5),slow=0,hh=0;
+const X=L.flat(),V=X.map(()=>0);let c=null,mx=0,my=0,tx=0,ty=0,qm=Math.min(devicePixelRatio||1,2),q=qm,slow=0,gd=0,hh=0;
 addEventListener('pointermove',e=>{tx=(e.clientX-innerWidth/2)/innerHeight*1.5;ty=-(e.clientY/innerHeight-.5)*1.5},{passive:true});
 frame=(now,dt)=>{const W=innerWidth,H=innerHeight,pw=Math.round(W*q),ph=Math.round(H*q);if(cv.width!=pw||cv.height!=ph){cv.width=pw;cv.height=ph}
 if(!c)c={...g};for(const k in g){const fast=k=='s'?9:4;c[k]+=(g[k]-c[k])*(still?1:1-Math.exp(-dt*fast))}
@@ -241,7 +241,7 @@ const kk=still?1:1-Math.exp(-dt*3);mx+=(tx-mx)*kk;my+=(ty-my)*kk;hh+=(views.inde
 for(let i=0;i<20;i++){const n=i/5|0,t=tgt[n][i%5];if(still){X[i]=t;continue}if(booting)break;const st=36-n*5;V[i]+=((t-X[i])*st-V[i]*(8.6-n*.3))*dt;X[i]+=V[i]*dt}
 const O=new Float32Array(12),Bb=new Float32Array(8),a=0,ca=Math.cos(a),sa=Math.sin(a);for(let i=0;i<4;i++){const b=i*5;O[i*3]=X[b]*ca-X[b+1]*sa;O[i*3+1]=X[b]*sa+X[b+1]*ca;O[i*3+2]=X[b+2]+a;Bb[i*2]=X[b+3];Bb[i*2+1]=Math.max(X[b+4],c.R*.99)}
 gl.viewport(0,0,pw,ph);gl.uniform2f(U.Z,pw,ph);gl.uniform2f(U.C,c.x*pw,(1-c.y+(still?0:Math.sin(now*.0009)*.006))*ph);gl.uniform2f(U.M,mx,my);gl.uniform1f(U.S,c.s*q);gl.uniform1f(U.R,c.R);gl.uniform1f(U.G,c.glass);gl.uniform1f(U.T,still?20:now/1000+20);gl.uniform1f(U.Q,c.dim);gl.uniform1f(U.E,c.side);gl.uniform1f(U.H,hh);gl.uniform3fv(U.A,O);gl.uniform2fv(U.B,Bb);gl.drawArrays(gl.TRIANGLES,0,3);
-if(dt>.03&&++slow>25&&q>.6){q*=.8;slow=0}else if(dt<.02&&slow>0)slow-=.5}}}
+if(dt>.05&&dt<.3&&++slow>60&&q>.8){q=Math.max(.8,q*.88);slow=0;gd=0}else if(dt<.026){if(slow>0)slow--;if(++gd>180&&q<qm){q=Math.min(qm,q*1.12);gd=0}}else gd=0}}}
 /* ---- VSync boundary ---- */
 const sy=$('#sync'),N=18,ppl=[...Array(N)].map((_,i)=>({a:i*2.399,o:(i*.618)%1,r:25+(i*37)%75}));
 sy.innerHTML=`<g stroke="#0b1f4f14" stroke-width="26" fill="none" stroke-linecap="round"><path d="M0 120L240 360 340 460M720 90L420 390 350 460M120 0L560 440"/></g><circle id="sw" cx="360" cy="230" fill="none" stroke="#c49a3a" stroke-width="2"/><circle id="sb" cx="360" cy="230" fill="#0b1f4f"/>${ppl.map(()=>'<circle r="9" class="pp"/>').join('')}<text x="360" y="246" text-anchor="middle" fill="#fff" style="font:500 54px Sora,sans-serif" id="sc">0</text><text x="360" y="274" text-anchor="middle" fill="#fff" style="font:16px Sora,sans-serif">punched in</text>`;
