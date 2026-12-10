@@ -193,11 +193,11 @@ textarea{border:2px solid var(--line);border-radius:16px;padding:12px;resize:non
 .bar{position:absolute;left:0;right:0;height:9%;background:#e9edf6;z-index:3;transition:transform 1.4s cubic-bezier(.7,0,.2,1)}.bar.t{top:0;transform:translateY(-100%)}.bar.b{bottom:0;transform:translateY(100%)}.film.on .bar{transform:none}
 .cap{position:absolute;left:50%;top:18%;transform:translateX(-50%);z-index:4;font-size:clamp(12px,1.2vw,15px);letter-spacing:.02em;color:var(--dim);opacity:0;z-index:4;top:2.5%;transition:opacity 1s,transform 1.4s;white-space:nowrap}.cap.on{opacity:1}
 .plate{position:absolute;left:clamp(18px,5vw,64px);bottom:16%;z-index:4;opacity:0;transform:translateY(16px);transition:opacity 1s,transform 1.2s cubic-bezier(.16,1,.3,1)}.plate.on{opacity:1;transform:none}
-.plate b{display:block;font:700 clamp(34px,5.2vw,76px)/1 Outfit,'Plus Jakarta Sans',sans-serif;letter-spacing:-.04em}
-.plate i{display:block;height:3px;background:#c49a3a;width:0;margin:12px 0 10px;transition:width 1.4s .3s cubic-bezier(.16,1,.3,1)}.plate.on i{width:min(240px,40vw)}
+.plate b{display:block;font:700 clamp(20px,2.4vw,34px)/1 Outfit,'Plus Jakarta Sans',sans-serif;letter-spacing:-.04em}
+.plate i{display:block;height:3px;background:#c49a3a;width:0;margin:8px 0 6px;transition:width 1.4s .3s cubic-bezier(.16,1,.3,1)}.plate.on i{width:min(120px,30vw)}
 .plate span{font-size:clamp(13px,1.3vw,17px);color:var(--dim);font-weight:500}.plate{background:#ffffffe0;backdrop-filter:blur(10px);padding:clamp(12px,1.6vw,20px) clamp(16px,2vw,26px);border-radius:20px;box-shadow:0 20px 40px -24px #0b1f4f55}.plate b{color:var(--navy)}
 .rp{position:absolute;left:90.6%;top:83.2%;transform:translate(-50%,-50%);z-index:5;min-height:46px;color:var(--navy);box-shadow:inset 0 0 0 1.5px #0b1f4f55;background:#ffffffcc;backdrop-filter:blur(6px);font-size:15px}.rp:hover{background:#fff;transform:translate(-50%,-50%) scale(1.06)}
-@media(max-width:600px){.film{border-radius:16px}.rp{min-height:36px;padding:0 14px;font-size:13px}.plate{bottom:6%;left:12px;padding:8px 14px}.plate b{font-size:24px}}
+@media(max-width:600px){.film{border-radius:16px}.rp{min-height:36px;padding:0 14px;font-size:13px}.plate{bottom:6%;left:12px;padding:8px 14px}.plate b{font-size:18px}}
 </style>
 
 <style>
@@ -261,8 +261,8 @@ textarea{border:2px solid var(--line);border-radius:16px;padding:12px;resize:non
 .a-note{animation:note 1.6s ease-in-out infinite}.a-note2{animation:note 1.6s ease-in-out -.8s infinite}@keyframes note{50%{transform:translateY(-6px) rotate(-8deg)}}
 </style>
 <section class="sec feat" id="features"><div class="wrap">
-<div class="fh"><h2>Version 1</h2><p class="dim">Everything that ships in Version 1 of V RoundTable, and what's coming next. Tap a card to try it.</p></div>
-<div class="film rv" id="film"><video id="vv" src="vamsi.mp4" muted playsinline preload="auto" aria-label="Animated character Vamsi walks into a white studio, sits at a round table, smiles and raises a finger."></video><div class="plate" id="plate"><b>Vamsi</b><i></i></div><button class="btn rp" id="rp">Replay</button></div>
+<div class="fh"><h2>Version 1</h2><p class="dim">Everything that ships in Version 1 of V RoundTable, and what's coming next. Tap a card to try it.</p><p class="dim more">More features are on the way in the next version.</p></div>
+<div class="film rv" id="film"><video id="vv" src="vamsi-v1.mp4" muted playsinline preload="auto" aria-label="Animated character Vamsi walks into a white studio, sits at a round table, smiles and raises a finger."></video><div class="plate" id="plate"><b>Vamsi</b><i></i><span>takes the first seat for Version 1</span></div><button class="btn rp" id="rp">Replay</button></div>
 <div class="grp">Live in Version 1 <em class="rel">Released</em></div>
 <div class="fg">
 <a class="fc rv" style="--d:0" href="#channels"><span class="ic"><svg viewBox="0 0 40 40" fill="none" stroke="#0b1f4f" stroke-width="2.4" stroke-linejoin="round"><path class="a-bob" d="M4 8h22v14H12l-6 5v-5H4z" fill="#eaf0ff"/><path class="a-bob2" d="M16 18h20v12h-3v5l-6-5H16z" fill="#c49a3a"/></svg></span><b>Channels</b><span>A room for every team, with threads, reactions and mentions.</span><i class="go2">→</i></a>
@@ -273,7 +273,7 @@ textarea{border:2px solid var(--line);border-radius:16px;padding:12px;resize:non
 <a class="fc rv" style="--d:5" href="#invite"><span class="ic"><svg viewBox="0 0 40 40" fill="none" stroke="#0b1f4f" stroke-width="3" stroke-linecap="round"><g class="a-link"><path d="M17 23l6-6"/><path d="M15 15l3-3a6 6 0 0 1 8 8l-3 3" stroke="#3d6bc9"/><path d="M25 25l-3 3a6 6 0 0 1-8-8l3-3" stroke="#c49a3a"/></g></svg></span><b>Guest links</b><span>Share one link so people outside VX can join a meeting.</span><i class="go2">→</i></a>
 <a class="fc rv" style="--d:6" href="#picture"><span class="ic"><svg viewBox="0 0 40 40"><circle class="a-ring" cx="20" cy="20" r="17" fill="none" stroke="#c49a3a" stroke-width="2.4"/><circle cx="20" cy="16" r="6" fill="#0b1f4f"/><path d="M9 31a11 9 0 0 1 22 0" fill="#0b1f4f"/></svg></span><b>Your picture</b><span>Drag and zoom your photo so it sits right everywhere.</span><i class="go2">→</i></a>
 </div>
-<div class="grp">Coming next <em class="soon">Coming soon</em></div>
+<div class="grp">Also in Version 1 <em class="rel">Released</em></div>
 <div class="fg">
 <a class="fc nx rv" style="--d:0" href="#fx"><span class="ic"><svg viewBox="0 0 40 40"><g class="a-ham"><rect x="22" y="14" width="5" height="22" rx="2.5" fill="#f2c94c"/><rect x="10" y="6" width="28" height="12" rx="5" fill="#e4473c"/></g><circle cx="9" cy="31" r="5" fill="#ffd7b8"/></svg></span><b>Hammer bonk</b><span>Give a teammate a squeaky, harmless bonk in a meeting.</span><i class="go2">→</i></a>
 <a class="fc nx rv" style="--d:1" href="#fx"><span class="ic"><svg viewBox="0 0 40 40"><path d="M8 18c0-6 6-10 12-9 6-2 13 3 12 9 3 4 0 10-6 9-3 4-12 4-14 0-6 0-7-6-4-9z" fill="#6b4423"/><ellipse class="a-drop" cx="16" cy="30" rx="2.5" ry="3.5" fill="#6b4423"/><ellipse cx="17" cy="14" rx="4" ry="2" fill="#fff" opacity=".3"/></svg></span><b>Mud splat</b><span>Throw a splat of mud that drips down the screen.</span><i class="go2">→</i></a>
@@ -283,7 +283,7 @@ textarea{border:2px solid var(--line);border-radius:16px;padding:12px;resize:non
 </div></div></section>
 
 <section class="sec fx" id="fx"><div class="wrap two flip">
-<div class="txt"><span class="tag"><i></i>Coming soon</span><h2>Meeting effects that land</h2><p class="dim">Bonk a teammate with a squeaky hammer, splat them with mud or soak them with a water splash. Playful reactions are coming to meetings soon. Try them on Dev.</p><ul><li>Squeaky hammer bonk</li><li>Mud splat that drips</li><li>Water splash that washes down</li></ul></div>
+<div class="txt"><span class="tag"><i></i>In Version 1</span><h2>Meeting effects that land</h2><p class="dim">Bonk a teammate with a squeaky hammer, splat them with mud or soak them with a water splash. Playful reactions are part of Version 1 meetings. Try them on Dev.</p><ul><li>Squeaky hammer bonk</li><li>Mud splat that drips</li><li>Water splash that washes down</li></ul></div>
 <div class="app rv fxbox"><div class="fxt" id="fxt"><div class="fxface" id="fxface"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="54" r="40" fill="#ffd7b8"/><path d="M12 46c2-26 22-36 40-35 22 1 36 14 36 34-8-10-18-14-30-12-12 2-20-6-28-2-8 3-12 9-18 15z" fill="#2a1f18"/><circle cx="10" cy="56" r="7" fill="#ffd7b8"/><circle cx="90" cy="56" r="7" fill="#ffd7b8"/><g class="en"><circle cx="36" cy="55" r="5.5" fill="#0b1f4f"/><circle cx="64" cy="55" r="5.5" fill="#0b1f4f"/><circle cx="38" cy="53" r="1.8" fill="#fff"/><circle cx="66" cy="53" r="1.8" fill="#fff"/></g><g class="ex" stroke="#0b1f4f" stroke-width="4" stroke-linecap="round"><path d="M31 50l10 10M41 50l-10 10M59 50l10 10M69 50l-10 10"/></g><g class="ec" fill="none" stroke="#0b1f4f" stroke-width="4" stroke-linecap="round"><path d="M30 56q6-6 12 0M58 56q6-6 12 0"/></g><path class="mo" d="M38 70q12 11 24 0" fill="none" stroke="#7b2c2c" stroke-width="4" stroke-linecap="round"/><ellipse class="mo2" cx="50" cy="73" rx="6" ry="7" fill="#7b2c2c"/><circle cx="26" cy="66" r="5" fill="#ff9e8a" opacity=".5"/><circle cx="74" cy="66" r="5" fill="#ff9e8a" opacity=".5"/></svg></div>
 <span class="nm">Dev</span><canvas id="fxc"></canvas>
 <div class="ham" id="ham"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="38" y="40" width="14" height="74" rx="7" fill="#f2c94c"/><rect x="40" y="40" width="4" height="72" rx="2" fill="#fff" opacity=".4"/><rect x="8" y="10" width="76" height="38" rx="16" fill="#e4473c"/><rect x="4" y="8" width="16" height="42" rx="8" fill="#c2352c"/><rect x="72" y="8" width="16" height="42" rx="8" fill="#c2352c"/><rect x="24" y="16" width="40" height="7" rx="3.5" fill="#fff" opacity=".35"/></svg></div>
@@ -294,7 +294,7 @@ textarea{border:2px solid var(--line);border-radius:16px;padding:12px;resize:non
 </div></section>
 
 <section class="sec wait" id="wait"><div class="wrap two">
-<div class="txt"><span class="tag"><i></i>Coming soon</span><h2>Waiting is fun now</h2><p class="dim">Early for a meeting? Play a quick game with everyone else who is waiting, or sing along while the host gets ready. No more staring at a blank screen.</p>
+<div class="txt"><span class="tag"><i></i>In Version 1</span><h2>Waiting is fun now</h2><p class="dim">Early for a meeting? Play a quick game with everyone else who is waiting, or sing along while the host gets ready. No more staring at a blank screen.</p>
 <div class="cd"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="cb"/><circle cx="60" cy="60" r="52" class="cf" id="cdr"/></svg><div><small>Meeting starts in</small><b id="cdt">2:00</b></div></div></div>
 <div class="app rv"><div class="wt" id="wtabs"><button aria-pressed="true" data-w="g">Bubble pop</button><button aria-pressed="false" data-w="s">Sing along</button></div>
 <div class="wg" id="wg"><canvas id="gc" aria-label="Bubble pop game"></canvas><div class="hud"><span>Score<b id="gs">0</b></span><span>Time<b id="gt">20</b></span></div><div class="gov" id="gov"><b id="gh">Pop as many bubbles as you can in 20 seconds. Gold ones are worth 3.</b><ol id="lb"></ol><button class="btn hot" id="gp">Start game</button></div></div>
