@@ -250,5 +250,6 @@ const route=first=>{const h=location.hash.slice(1),v=['about','careers','trainin
  const t=v==='home'&&h&&h!=='top'&&document.getElementById(h);if(t)t.scrollIntoView();else if(first!==true||v!=='home')scrollTo({top:0,behavior:'instant'});scroll()};
 addEventListener('hashchange',route);document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){shut();if(a.hash===location.hash)route()}});route(true);
 $('#form').addEventListener('submit',e=>{e.preventDefault();$('#ok').textContent='This form isn’t connected yet. Please email remind@vxsoftwaresolutions.com.'});
-}</script></body></html>
+}</script><a id="vxback" href="/" style="position:fixed;left:14px;bottom:14px;z-index:9999;padding:9px 16px;border-radius:999px;background:#0b1f4f;color:#fff;font:500 13px/1 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 16px #0b1f4f59">← VX Software</a>
+</body></html>
 
