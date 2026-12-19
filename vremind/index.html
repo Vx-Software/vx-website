@@ -440,4 +440,5 @@ const show=(v,k)=>{view=v;$$('.view').forEach(e=>e.hidden=e.id!='v-'+v);document
 const route=first=>{const k=location.hash.slice(1);menu(false);if(k=='contact'){if(first)jump(k);return}const v=pages.includes(k)?k:'home';if(v==view){if(pages.includes(k)||k=='top')scrollTo({top:0});return}if(first||still)return show(v,k);
 vt.forEach(clearTimeout);veil.className='veil';void veil.offsetWidth;veil.classList.add('a');vt=[setTimeout(()=>{show(v,k);veil.className='veil a b'},540),setTimeout(()=>veil.className='veil',1450)]};
 addEventListener('hashchange',()=>route(false));document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash==location.hash){const k=a.hash.slice(1);menu(false);if(pages.includes(k)||k=='top')scrollTo({top:0});else document.getElementById(k)?.scrollIntoView()}});if(location.hash.length>1)route(true);
-}</script></body></html>
+}</script><a id="vxback" href="/" style="position:fixed;left:14px;bottom:14px;z-index:9999;padding:9px 16px;border-radius:999px;background:#0b1f4f;color:#fff;font:500 13px/1 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 16px #0b1f4f59">← VX Software</a>
+</body></html>
