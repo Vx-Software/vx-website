@@ -406,4 +406,5 @@ const exam=()=>{
  $('qa').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b||busy||i>2)return;busy=true;if(!tm)tm=setInterval(()=>{left--;clock();if(left<=0)end(true)},1000);const q=QS[i],ok=+b.dataset.j===q[2];if(ok)score++;b.classList.add(ok?'y':'n');if(!ok)$('qa').children[q[2]].classList.add('y');lit();$('qf').textContent=ok?'Correct.':`The answer is ${q[1][q[2]]}.`;setTimeout(()=>{if(i>2)return;i++;i>2?end():show()},1200)});
  lit();clock();show();
 };exam();
-}</script></body></html>
+}</script><a id="vxback" href="/" style="position:fixed;left:14px;bottom:14px;z-index:9999;padding:9px 16px;border-radius:999px;background:#0b1f4f;color:#fff;font:500 13px/1 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 16px #0b1f4f59">← VX Software</a>
+</body></html>
